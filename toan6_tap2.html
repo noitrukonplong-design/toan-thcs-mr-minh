@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Toán 6 — Tập 2" />
+  <title>Toán 6 KNTT — Tập 2 (Chương VI–IX &amp; Đề TX 15')</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Thư viện KaTeX hiển thị công thức toán chuẩn SGK -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(2, 132, 199, 0.14);
+      position: relative;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 540px) {
+      body { padding: 16px 10px; }
+      .app-shell {
+        min-height: calc(100vh - 32px);
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.85);
+      }
+      .bottom-nav { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .katex { font-size: 1.04em; }
+    .katex-display { margin: 0.4em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .svg-box {
+      margin-top: 8px;
+      padding: 10px 8px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .svg-caption { font-size: 10.5px; font-weight: 700; color: #0369a1; text-align: center; }
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px 8px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: #0284c7; background: #f0f9ff; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 84px;
+      max-width: 92vw;
+      background: #0c4a6e;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.28);
+      display: none;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="bg-gradient-to-br from-slate-900 via-sky-900 to-sky-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="goCatalog()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base font-black shrink-0" title="Về mục lục">←</button>
+        <div class="min-w-0 flex-1 text-center">
+          <div id="headerTitle" class="text-[15px] font-black truncate leading-tight">Toán 6 — Tập 2 (KNTT)</div>
+          <div id="headerSub" class="text-[11px] text-sky-100 truncate">Toán Mr. Minh • Tự học – Vươn xa</div>
+        </div>
+        <div class="shrink-0">
+          <button type="button" onclick="cycleFont()" class="w-9 h-9 rounded-xl bg-white/15 text-xs font-black" title="Đổi cỡ chữ">Aa</button>
+        </div>
+      </div>
+      <div id="examTimerBar" class="hidden mt-2.5 flex items-center justify-between bg-rose-600/95 border border-rose-300/40 px-3 py-1.5 rounded-xl text-xs font-extrabold">
+        <span>⏱️ Kiểm tra TX 15 phút</span>
+        <span id="examTimerText" class="text-sm font-black tracking-wider">15:00</span>
+      </div>
+    </header>
+
+    <main id="appMain" class="flex-1 p-3.5"></main>
+
+    <nav class="bottom-nav">
+      <button type="button" id="navCatalog" class="nav-btn active" onclick="switchTab('catalog')"><span class="text-lg leading-none">📚</span><span>Mục lục</span></button>
+      <button type="button" id="navTheory" class="nav-btn" onclick="switchTab('theory')"><span class="text-lg leading-none">💡</span><span>Lý thuyết</span></button>
+      <button type="button" id="navQuiz" class="nav-btn" onclick="switchTab('quiz')"><span class="text-lg leading-none">✍️</span><span>Luyện tập</span></button>
+      <button type="button" id="navResult" class="nav-btn" onclick="switchTab('result')"><span class="text-lg leading-none">🏆</span><span>Kết quả</span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const VOLUME_LABEL = 'Toán 6 KNTT — Tập 2';
+    const STORE_KEY = 'toan6_tap2_mrminh_v1';
+
+    const CHAPTERS = [
+      { id: 'c6', code: 'CHƯƠNG VI', title: 'Phân số', sub: 'Chuyên đề 6 (20 câu) + Đề kiểm tra TX6 (15 phút)' },
+      { id: 'c7', code: 'CHƯƠNG VII', title: 'Số thập phân', sub: 'Chuyên đề 7 (20 câu) + Đề kiểm tra TX7 (15 phút)' },
+      { id: 'c8', code: 'CHƯƠNG VIII', title: 'Những hình học cơ bản', sub: 'Chuyên đề 8 (20 câu) + Đề kiểm tra TX8 (15 phút)' },
+      { id: 'c9', code: 'CHƯƠNG IX', title: 'Dữ liệu và xác suất thực nghiệm', sub: 'Chuyên đề 9 (20 câu) + Đề kiểm tra TX9 (15 phút)' }
+    ];
+
+    /* ==================== HÌNH VẼ SVG MINH HỌA TOÁN 6 TẬP 2 ==================== */
+    const SVG_FRACTION = '<div class="svg-box"><svg viewBox="0 0 280 56" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="20" y="14" width="60" height="28" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.4"/>'
+      + '<rect x="80" y="14" width="60" height="28" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.4"/>'
+      + '<rect x="140" y="14" width="60" height="28" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.4"/>'
+      + '<rect x="200" y="14" width="60" height="28" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="1.4"/>'
+      + '<text x="140" y="53" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">Phần tô màu biểu diễn phân số 3/4 (tử = 3, mẫu = 4)</text>'
+      + '</svg><div class="svg-caption">Phân số $\\dfrac{3}{4} = \\dfrac{6}{8} = 0,75 = 75\\%$</div></div>';
+
+    const SVG_ANGLES = '<div class="svg-box"><svg viewBox="0 0 280 78" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<g stroke="#0284c7" stroke-width="2" fill="none">'
+      + '<path d="M18,56 L58,56 M18,56 L46,24"/>'
+      + '<path d="M84,56 L124,56 M84,56 L84,18"/>'
+      + '<path d="M168,56 L208,56 M168,56 L142,26"/>'
+      + '<path d="M222,56 L268,56"/>'
+      + '</g>'
+      + '<rect x="84" y="48" width="8" height="8" fill="none" stroke="#dc2626" stroke-width="1.2"/>'
+      + '<circle cx="245" cy="56" r="2.8" fill="#dc2626"/>'
+      + '<g font-size="8.5" font-weight="800" fill="#0369a1" text-anchor="middle">'
+      + '<text x="38" y="72">Nhọn (&lt;90°)</text>'
+      + '<text x="104" y="72">Vuông (=90°)</text>'
+      + '<text x="175" y="72">Tù (&gt;90°)</text>'
+      + '<text x="245" y="72">Bẹt (=180°)</text>'
+      + '</g></svg><div class="svg-caption">4 loại góc cơ bản trong Chương VIII Toán 6</div></div>';
+
+    const SVG_BARCHART = '<div class="svg-box"><svg viewBox="0 0 280 82" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<line x1="28" y1="64" x2="262" y2="64" stroke="#334155" stroke-width="1.4"/>'
+      + '<line x1="28" y1="12" x2="28" y2="64" stroke="#334155" stroke-width="1.4"/>'
+      + '<rect x="46" y="34" width="32" height="30" rx="3" fill="#0284c7"/>'
+      + '<rect x="102" y="18" width="32" height="46" rx="3" fill="#0ea5e9"/>'
+      + '<rect x="158" y="28" width="32" height="36" rx="3" fill="#38bdf8"/>'
+      + '<rect x="214" y="42" width="32" height="22" rx="3" fill="#7dd3fc"/>'
+      + '<g font-size="8" font-weight="800" fill="#0f172a" text-anchor="middle">'
+      + '<text x="62" y="76">Tổ 1</text><text x="118" y="76">Tổ 2</text>'
+      + '<text x="174" y="76">Tổ 3</text><text x="230" y="76">Tổ 4</text>'
+      + '</g></svg><div class="svg-caption">Biểu đồ cột giúp so sánh nhanh tần số các nhóm dữ liệu</div></div>';
+
+    function mcq(id, lvl, prompt, options, correct, hint, sol, ref) { return { id, type: 'mcq', level: lvl, prompt, options, correct, hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function tf(id, lvl, prompt, items, hint, ref) { return { id, type: 'tf', level: lvl, prompt, items, hint: hint || '', ref: ref || '' }; }
+    function sh(id, lvl, prompt, answer, placeholder, hint, sol, ref) { return { id, type: 'short', level: lvl, prompt, answer, placeholder: placeholder || 'Nhập số', hint: hint || '', sol: sol || '', ref: ref || '' }; }
+    function mt(id, lvl, prompt, pairs, hint, ref) { return { id, type: 'match', level: lvl, prompt, pairs, hint: hint || '', ref: ref || '' }; }
+
+    const MODULES = [
+      /* ==================== CHƯƠNG VI: PHÂN SỐ ==================== */
+      {
+        id: 'b06', ch: 'c6', kind: 'lesson', num: 'CĐ6',
+        title: 'Phân số, So sánh & Các phép tính với phân số',
+        desc: 'Rút gọn, quy đồng, cộng/trừ/nhân/chia phân số, hỗn số và 2 bài toán cơ bản về phân số (20 câu).',
+        theory: [
+          { t: 'Quy tắc cộng, trừ, nhân, chia phân số', b: '• <b>Bằng nhau:</b> $\\dfrac{a}{b} = \\dfrac{c}{d} \\Leftrightarrow a\\cdot d = b\\cdot c$.<br/>• <b>Cộng / trừ cùng mẫu:</b> $\\dfrac{a}{m} \\pm \\dfrac{b}{m} = \\dfrac{a \\pm b}{m}$.<br/>• <b>Nhân:</b> $\\dfrac{a}{b} \\cdot \\dfrac{c}{d} = \\dfrac{a\\cdot c}{b\\cdot d}$. &nbsp;• <b>Chia:</b> $\\dfrac{a}{b} : \\dfrac{c}{d} = \\dfrac{a}{b} \\cdot \\dfrac{d}{c}$.' + SVG_FRACTION, tip: 'Muốn tìm $\\dfrac{m}{n}$ của số $a$, ta lấy $a \\cdot \\dfrac{m}{n}$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Phân số nào dưới đây bằng phân số $\\dfrac{2}{3}$?', ['$\\dfrac{4}{6}$', '$\\dfrac{3}{2}$', '$\\dfrac{4}{9}$', '$\\dfrac{2}{6}$'], 'A', 'Nhân cả tử và mẫu với $2$.', '$\\dfrac{2\\cdot 2}{3\\cdot 2} = \\dfrac{4}{6}$. Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Số đối của phân số $-\\dfrac{3}{5}$ là:', ['$\\dfrac{3}{5}$', '$-\\dfrac{5}{3}$', '$\\dfrac{5}{3}$', '$0$'], 'A', 'Đổi dấu trước phân số.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Số nghịch đảo của phân số $\\dfrac{4}{7}$ là:', ['$\\dfrac{7}{4}$', '$-\\dfrac{4}{7}$', '$-\\dfrac{7}{4}$', '$\\dfrac{4}{7}$'], 'A', 'Đổi vị trí tử số và mẫu số.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Phân số tối giản của $\\dfrac{15}{20}$ là:', ['$\\dfrac{3}{4}$', '$\\dfrac{5}{4}$', '$\\dfrac{3}{5}$', '$\\dfrac{15}{4}$'], 'A', 'Chia cả tử và mẫu cho $\\text{ƯCLN}(15, 20) = 5$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Kết quả phép tính $\\dfrac{2}{7} + \\dfrac{3}{7}$ là:', ['$\\dfrac{5}{7}$', '$\\dfrac{5}{14}$', '$\\dfrac{6}{7}$', '$\\dfrac{1}{7}$'], 'A', 'Cùng mẫu $7$, cộng hai tử số.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Kết quả phép tính $\\dfrac{5}{9} - \\dfrac{2}{9}$ là:', ['$\\dfrac{1}{3}$', '$\\dfrac{7}{9}$', '$\\dfrac{3}{18}$', '$\\dfrac{3}{0}$'], 'A', '$\\dfrac{3}{9}$ rút gọn thành $\\dfrac{1}{3}$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Hỗn số $2\\dfrac{1}{3}$ viết dưới dạng phân số là:', ['$\\dfrac{7}{3}$', '$\\dfrac{5}{3}$', '$\\dfrac{6}{3}$', '$\\dfrac{2}{3}$'], 'A', 'Lấy $2 \\cdot 3 + 1$ làm tử số.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Kết quả phép nhân $\\dfrac{3}{4} \\cdot \\dfrac{8}{9}$ là:', ['$\\dfrac{2}{3}$', '$\\dfrac{24}{36}$', '$\\dfrac{1}{3}$', '$\\dfrac{3}{2}$'], 'A', 'Rút gọn chéo $3$ với $9$, $8$ với $4$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Kết quả phép chia $\\dfrac{2}{5} : \\dfrac{4}{5}$ là:', ['$\\dfrac{1}{2}$', '$2$', '$\\dfrac{8}{25}$', '$\\dfrac{2}{4}$'], 'A', 'Nhân với nghịch đảo $\\dfrac{5}{4}$.', '$\\dfrac{2}{5}\\cdot\\dfrac{5}{4} = \\dfrac{1}{2}$. Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Trong các phân số sau, phân số nào <b>nhỏ nhất</b>?', ['$-\\dfrac{1}{2}$', '$0$', '$\\dfrac{1}{3}$', '$\\dfrac{3}{4}$'], 'A', 'Phân số âm luôn nhỏ hơn $0$ và phân số dương.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tìm $x$ biết $\\dfrac{x}{4} = \\dfrac{3}{2}$.', 6, 'Nhập số', 'Nhân chéo: $2x = 12$.', '$x = 6$.'),
+          sh('q12', 'NB', 'Tính $\\dfrac{3}{4}$ của $20$.', 15, 'Nhập số', 'Lấy $20 \\cdot \\dfrac{3}{4}$.', '$15$.'),
+          sh('q13', 'TH', 'Tính $\\dfrac{2}{5}$ của $35$.', 14, 'Nhập số', 'Lấy $35 \\cdot \\dfrac{2}{5}$.', '$14$.'),
+          sh('q14', 'TH', 'Tìm một số biết $\\dfrac{1}{3}$ của nó bằng $9$.', 27, 'Nhập số', 'Lấy $9 : \\dfrac{1}{3} = 9 \\cdot 3$.', '$27$.'),
+          sh('q15', 'TH', 'Tính giá trị $A = \\dfrac{1}{2} + \\dfrac{1}{4} + \\dfrac{1}{4}$.', 1, 'Nhập số', 'Cộng $\\dfrac{1}{4} + \\dfrac{1}{4} = \\dfrac{1}{2}$ trước.', '$1$.'),
+          sh('q16', 'VD', 'Tìm $x$ biết $\\dfrac{x}{5} = \\dfrac{-6}{10}$.', -3, 'Nhập số', 'Rút gọn $\\dfrac{-6}{10} = \\dfrac{-3}{5}$.', '$x = -3$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai với phân số:', [
+            ['$\\dfrac{a}{b} = \\dfrac{-a}{-b}$ ($b \\ne 0$).', true, 'Đúng.'],
+            ['Số nghịch đảo của $2$ là $\\dfrac{1}{2}$.', true, 'Đúng.'],
+            ['$\\dfrac{3}{4} + \\dfrac{1}{4} = \\dfrac{4}{8}$.', false, 'Sai! Phải giữ nguyên mẫu: $\\dfrac{4}{4} = 1$.'],
+            ['Mọi số nguyên $n$ đều viết được dưới dạng $\\dfrac{n}{1}$.', true, 'Đúng.']
+          ], 'Ôn kỹ quy tắc cộng cùng mẫu.'),
+          tf('q18', 'TH', 'Xét 2 bài toán cơ bản về phân số:', [
+            ['$\\dfrac{1}{2}$ của $10$ là $5$.', true, 'Đúng.'],
+            ['Số mà $\\dfrac{1}{4}$ của nó bằng $3$ là $12$.', true, 'Đúng.'],
+            ['$\\dfrac{2}{3} \\cdot \\dfrac{3}{2} = 1$.', true, 'Đúng.'],
+            ['$\\dfrac{1}{2} : 2 = 1$.', false, 'Sai! Phải là $\\dfrac{1}{4}$.']
+          ], 'Phân biệt nhân và chia phân số.'),
+          mt('q19', 'NB', 'Nối đúng mỗi phân số với số nghịch đảo của nó:', [
+            ['$\\dfrac{2}{3}$', '3/2'],
+            ['$5$', '1/5'],
+            ['$-\\dfrac{1}{4}$', '−4'],
+            ['$\\dfrac{7}{9}$', '9/7']
+          ], 'Đảo tử và mẫu giữ nguyên dấu.'),
+          mt('q20', 'TH', 'Nối đúng phép tính với kết quả:', [
+            ['$\\dfrac{1}{2} + \\dfrac{1}{2}$', '1'],
+            ['$\\dfrac{3}{4} \\cdot 4$', '3'],
+            ['$\\dfrac{1}{2} : \\dfrac{1}{4}$', '2'],
+            ['$1 - \\dfrac{1}{3}$', '2/3']
+          ], 'Luyện tính nhanh phân số.')
+        ]
+      },
+      {
+        id: 'tx6', ch: 'c6', kind: 'exam', num: 'Đề TX6', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương VI (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          mcq('q1', 'NB', 'Phân số tối giản của $\\dfrac{18}{24}$ là:', ['$\\dfrac{3}{4}$', '$\\dfrac{9}{12}$', '$\\dfrac{6}{8}$', '$\\dfrac{4}{3}$'], 'A', '', 'Chọn <b>A</b>.', 'b06'),
+          sh('q2', 'NB', 'Tính $\\dfrac{2}{3}$ của $18$.', 12, 'Nhập số', '', '$18 \\cdot \\dfrac{2}{3} = 12$.', 'b06'),
+          sh('q3', 'TH', 'Tìm $x$ biết $\\dfrac{x}{6} = \\dfrac{5}{3}$.', 10, 'Nhập số', '', '$x = 10$.', 'b06'),
+          sh('q4', 'TH', 'Tìm một số biết $\\dfrac{2}{5}$ của nó bằng $8$.', 20, 'Nhập số', '', '$8 : \\dfrac{2}{5} = 20$.', 'b06'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['Số đối của $\\dfrac{1}{2}$ là $-\\dfrac{1}{2}$.', true, 'Đúng.'],
+            ['Số nghịch đảo của $3$ là $\\dfrac{1}{3}$.', true, 'Đúng.'],
+            ['$1\\dfrac{1}{2} = \\dfrac{3}{2}$.', true, 'Đúng.'],
+            ['$\\dfrac{1}{3} + \\dfrac{1}{3} = \\dfrac{2}{6}$.', false, 'Sai! Phải là $\\dfrac{2}{3}$.']
+          ], '', 'b06')
+        ]
+      },
+
+      /* ==================== CHƯƠNG VII: SỐ THẬP PHÂN ==================== */
+      {
+        id: 'b07', ch: 'c7', kind: 'lesson', num: 'CĐ7',
+        title: 'Số thập phân, Làm tròn & Tỉ số phần trăm',
+        desc: 'Cộng/trừ/nhân/chia số thập phân, làm tròn số, tỉ số và tỉ số phần trăm (20 câu).',
+        theory: [
+          { t: 'Số thập phân & Tỉ số phần trăm', b: '• <b>Tỉ số phần trăm của $a$ và $b$:</b> $\\dfrac{a}{b} \\cdot 100\\%$.<br/>• <b>Tìm $p\\%$ của số $a$:</b> $a \\cdot \\dfrac{p}{100}$.<br/>• <b>Làm tròn:</b> chữ số ngay sau hàng làm tròn $\\ge 5$ thì cộng thêm $1$; $&lt; 5$ thì giữ nguyên.', tip: 'Khi cộng/trừ số thập phân luôn đặt <b>thẳng hàng dấu phẩy</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Phân số $\\dfrac{3}{4}$ viết dưới dạng số thập phân là:', ['$0,75$', '$0,34$', '$0,25$', '$1,25$'], 'A', 'Lấy $3 : 4$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Số thập phân $0,5$ viết dưới dạng tỉ số phần trăm là:', ['$50\\%$', '$5\\%$', '$0,5\\%$', '$500\\%$'], 'A', 'Nhân với $100\\%$.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Số đối của số thập phân $-2,4$ là:', ['$2,4$', '$-2,4$', '$4,2$', '$0,24$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Làm tròn số $3,146$ đến hàng phần mười ta được:', ['$3,1$', '$3,2$', '$3,15$', '$3$'], 'A', 'Chữ số hàng phần trăm là $4 &lt; 5$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Làm tròn số $7,68$ đến hàng đơn vị ta được:', ['$8$', '$7$', '$7,7$', '$7,6$'], 'A', 'Chữ số hàng phần mười là $6 \\ge 5$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Trong các số sau, số nào <b>lớn nhất</b>?', ['$1,25$', '$1,2$', '$1,09$', '$-2,5$'], 'A', 'So sánh phần nguyên rồi đến hàng phần mười, phần trăm.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Kết quả phép tính $2,5 \\cdot 4$ là:', ['$10$', '$100$', '$1$', '$8,5$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Kết quả phép tính $1,2 + 3,8$ là:', ['$5$', '$4,10$', '$4,6$', '$5,2$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Tỉ số phần trăm của $12$ và $50$ là:', ['$24\\%$', '$12\\%$', '$25\\%$', '$48\\%$'], 'A', '$\\dfrac{12}{50} \\cdot 100\\%$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Giá trị của $20\\%$ của $150$ là:', ['$30$', '$20$', '$15$', '$60$'], 'A', '$150 \\cdot \\dfrac{20}{100}$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $4,5 + 2,5$.', 7, 'Nhập số', 'Cộng phần thập phân và phần nguyên.', '$7$.'),
+          sh('q12', 'NB', 'Tính $10 - 3,6$.', 6.4, 'Ví dụ: 6,4', 'Đặt thẳng dấu phẩy.', '$6,4$.'),
+          sh('q13', 'NB', 'Tính $0,5 \\cdot 12$.', 6, 'Nhập số', 'Nhân với $0,5$ tức là chia $2$.', '$6$.'),
+          sh('q14', 'TH', 'Tính $25\\%$ của $80$.', 20, 'Nhập số', '$25\\% = \\dfrac{1}{4}$.', '$20$.'),
+          sh('q15', 'TH', 'Tính $10\\%$ của $250$.', 25, 'Nhập số', 'Chia $250$ cho $10$.', '$25$.'),
+          sh('q16', 'VD', 'Một chiếc áo giá $200\\,000$ đồng được giảm giá $10\\%$. Hỏi số tiền được giảm là bao nhiêu nghìn đồng?', 20, 'Nhập số', '$200 \\cdot \\dfrac{10}{100}$.', '$20$ nghìn đồng.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai với số thập phân:', [
+            ['$0,25 = 25\\%$.', true, 'Đúng.'],
+            ['$1,5 = \\dfrac{3}{2}$.', true, 'Đúng.'],
+            ['$-3,2 &gt; -1,5$.', false, 'Sai! $-3,2 &lt; -1,5$.'],
+            ['Làm tròn $2,8$ đến hàng đơn vị được $3$.', true, 'Đúng.']
+          ], 'Chú ý so sánh số thập phân âm.'),
+          tf('q18', 'TH', 'Xét các phép tính nhanh:', [
+            ['$0,25 \\cdot 4 = 1$.', true, 'Đúng.'],
+            ['$0,5 \\cdot 2 = 1$.', true, 'Đúng.'],
+            ['$1,25 \\cdot 8 = 10$.', true, 'Đúng.'],
+            ['$3,5 : 0,5 = 1,75$.', false, 'Sai! Phải là $3,5 \\cdot 2 = 7$.']
+          ], 'Chia cho $0,5$ bằng nhân với $2$.'),
+          mt('q19', 'NB', 'Nối đúng phân số với số thập phân tương ứng:', [
+            ['$\\dfrac{1}{2}$', '0,5'],
+            ['$\\dfrac{1}{4}$', '0,25'],
+            ['$\\dfrac{3}{4}$', '0,75'],
+            ['$\\dfrac{1}{5}$', '0,2']
+          ], '4 chuyển đổi quen thuộc nhất.'),
+          mt('q20', 'NB', 'Nối đúng số thập phân với tỉ số phần trăm:', [
+            ['$0,1$', '10%'],
+            ['$0,5$', '50%'],
+            ['$0,75$', '75%'],
+            ['$1$', '100%']
+          ], 'Nhân thêm $100\\%$.')
+        ]
+      },
+      {
+        id: 'tx7', ch: 'c7', kind: 'exam', num: 'Đề TX7', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương VII (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Tính $6,5 + 3,5$.', 10, 'Nhập số', '', '$10$.', 'b07'),
+          sh('q2', 'NB', 'Tính $1,5 \\cdot 4$.', 6, 'Nhập số', '', '$6$.', 'b07'),
+          sh('q3', 'TH', 'Tính $20\\%$ của $50$.', 10, 'Nhập số', '', '$10$.', 'b07'),
+          mcq('q4', 'NB', 'Làm tròn số $5,73$ đến hàng phần mười được:', ['$5,7$', '$5,8$', '$6$', '$5$'], 'A', '', 'Chọn <b>A</b>.', 'b07'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['$0,5 = 50\\%$.', true, 'Đúng.'],
+            ['$0,25 = \\dfrac{1}{4}$.', true, 'Đúng.'],
+            ['$10 - 2,5 = 7,5$.', true, 'Đúng.'],
+            ['$-2,1 &gt; 0$.', false, 'Sai! Số âm luôn nhỏ hơn $0$.']
+          ], '', 'b07')
+        ]
+      },
+
+      /* ==================== CHƯƠNG VIII: HÌNH HỌC CƠ BẢN ==================== */
+      {
+        id: 'b08', ch: 'c8', kind: 'lesson', num: 'CĐ8',
+        title: 'Điểm, Đường thẳng, Tia, Đoạn thẳng & Góc',
+        desc: 'Điểm thẳng hàng, trung điểm đoạn thẳng, số đo góc và phân loại góc (20 câu).',
+        theory: [
+          { t: 'Trung điểm đoạn thẳng & Các loại góc', b: '• <b>$M$ là trung điểm của đoạn thẳng $AB$:</b> $M$ nằm giữa $A, B$ và <b>$MA = MB = \\dfrac{AB}{2}$</b>.<br/>• <b>Góc nhọn:</b> $0^\\circ &lt; \\alpha &lt; 90^\\circ$. &nbsp;• <b>Góc vuông:</b> $\\alpha = 90^\\circ$.<br/>• <b>Góc tù:</b> $90^\\circ &lt; \\alpha &lt; 180^\\circ$. &nbsp;• <b>Góc bẹt:</b> $\\alpha = 180^\\circ$.' + SVG_ANGLES, tip: 'Qua 2 điểm phân biệt chỉ vẽ được <b>duy nhất 1 đường thẳng</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Qua hai điểm phân biệt $A$ và $B$ vẽ được bao nhiêu đường thẳng?', ['$1$', '$2$', '$3$', 'Vô số'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Góc vuông có số đo bằng bao nhiêu?', ['$90^\\circ$', '$60^\\circ$', '$120^\\circ$', '$180^\\circ$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Góc bẹt có số đo bằng bao nhiêu?', ['$180^\\circ$', '$90^\\circ$', '$360^\\circ$', '$0^\\circ$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Góc có số đo $65^\\circ$ là loại góc nào?', ['Góc nhọn', 'Góc vuông', 'Góc tù', 'Góc bẹt'], 'A', 'Nhỏ hơn $90^\\circ$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Góc có số đo $130^\\circ$ là loại góc nào?', ['Góc tù', 'Góc nhọn', 'Góc vuông', 'Góc bẹt'], 'A', 'Lớn hơn $90^\\circ$ và nhỏ hơn $180^\\circ$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Hai đường thẳng không có điểm chung nào gọi là hai đường thẳng:', ['Song song', 'Cắt nhau', 'Trùng nhau', 'Vuông góc'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Hai đường thẳng cắt nhau có bao nhiêu điểm chung?', ['$1$', '$0$', '$2$', 'Vô số'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q8', 'NB', 'Mỗi đoạn thẳng có bao nhiêu trung điểm?', ['$1$', '$2$', '$0$', 'Vô số'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Nếu điểm $M$ nằm giữa hai điểm $A$ và $B$ thì hệ thức đúng là:', ['$AM + MB = AB$', '$AM + AB = MB$', '$MB + AB = AM$', '$AM = MB$'], 'A', 'Cộng hai đoạn thẳng liên tiếp.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Góc tạo bởi hai kim đồng hồ lúc $3$ giờ đúng là:', ['Góc vuông ($90^\\circ$)', 'Góc nhọn', 'Góc tù', 'Góc bẹt ($180^\\circ$)'], 'A', '', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Gọi $M$ là trung điểm đoạn thẳng $AB = 10\\ \\text{cm}$. Tính độ dài $AM$ (cm).', 5, 'Nhập số', '$\\dfrac{10}{2}$.', '$5\\ \\text{cm}$.'),
+          sh('q12', 'NB', 'Gọi $I$ là trung điểm đoạn thẳng $CD$. Biết $IC = 4\\ \\text{cm}$, tính độ dài $CD$ (cm).', 8, 'Nhập số', '$CD = 2 \\cdot IC$.', '$8\\ \\text{cm}$.'),
+          sh('q13', 'NB', 'Cho điểm $B$ nằm giữa $A$ và $C$, biết $AB = 3\\ \\text{cm},\\ BC = 5\\ \\text{cm}$. Tính $AC$ (cm).', 8, 'Nhập số', '$3 + 5$.', '$8\\ \\text{cm}$.'),
+          sh('q14', 'TH', 'Cho điểm $M$ nằm giữa $A$ và $B$, biết $AB = 12\\ \\text{cm},\\ AM = 4\\ \\text{cm}$. Tính $MB$ (cm).', 8, 'Nhập số', '$12 - 4$.', '$8\\ \\text{cm}$.'),
+          sh('q15', 'TH', 'Góc tạo bởi hai kim đồng hồ lúc $6$ giờ đúng có số đo bao nhiêu độ?', 180, 'Nhập số', 'Góc bẹt.', '$180^\\circ$.'),
+          sh('q16', 'TH', 'Cho $3$ điểm $A, B, C$ phân biệt thẳng hàng. Có tất cả bao nhiêu đoạn thẳng?', 3, 'Nhập số', 'Liệt kê: $AB, BC, AC$.', '<b>3</b> đoạn thẳng.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai về điểm và đường thẳng:', [
+            ['Qua 2 điểm phân biệt có đúng 1 đường thẳng.', true, 'Đúng.'],
+            ['Hai đường thẳng song song có 1 điểm chung.', false, 'Sai! Không có điểm chung nào.'],
+            ['Đoạn thẳng $AB$ bị giới hạn ở hai đầu $A$ và $B$.', true, 'Đúng.'],
+            ['Tia $Ox$ bị giới hạn ở gốc $O$.', true, 'Đúng.']
+          ], 'Phân biệt đường thẳng, tia và đoạn thẳng.'),
+          tf('q18', 'NB', 'Xét tính đúng/sai về các loại góc:', [
+            ['Góc $45^\\circ$ là góc nhọn.', true, 'Đúng.'],
+            ['Góc $90^\\circ$ là góc vuông.', true, 'Đúng.'],
+            ['Góc $120^\\circ$ là góc tù.', true, 'Đúng.'],
+            ['Góc $100^\\circ$ là góc nhọn.', false, 'Sai! $100^\\circ &gt; 90^\\circ$ nên là góc tù.']
+          ], 'Ôn kỹ 4 loại góc.'),
+          mt('q19', 'NB', 'Nối đúng số đo với tên loại góc:', [
+            ['$30^\\circ$', 'Góc nhọn'],
+            ['$90^\\circ$', 'Góc vuông'],
+            ['$150^\\circ$', 'Góc tù'],
+            ['$180^\\circ$', 'Góc bẹt']
+          ], 'Phân loại góc cực nhanh.'),
+          mt('q20', 'TH', 'Nối đúng khái niệm với đặc điểm:', [
+            ['Đường thẳng', 'Không bị giới hạn 2 đầu'],
+            ['Tia $Ox$', 'Bị giới hạn ở gốc O'],
+            ['Đoạn thẳng $AB$', 'Bị giới hạn ở A và B'],
+            ['Trung điểm $M$ của $AB$', 'MA = MB = AB/2']
+          ], 'Tổng kết Chương VIII.')
+        ]
+      },
+      {
+        id: 'tx8', ch: 'c8', kind: 'exam', num: 'Đề TX8', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương VIII (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Gọi $M$ là trung điểm của đoạn $AB = 14\\ \\text{cm}$. Tính $AM$ (cm).', 7, 'Nhập số', '', '$7\\ \\text{cm}$.', 'b08'),
+          sh('q2', 'NB', 'Góc vuông có số đo bao nhiêu độ?', 90, 'Nhập số', '', '$90^\\circ$.', 'b08'),
+          mcq('q3', 'NB', 'Góc có số đo $115^\\circ$ là:', ['Góc tù', 'Góc nhọn', 'Góc vuông', 'Góc bẹt'], 'A', '', 'Chọn <b>A</b>.', 'b08'),
+          sh('q4', 'TH', 'Điểm $M$ nằm giữa $A, B$ có $AM = 5\\ \\text{cm},\\ MB = 6\\ \\text{cm}$. Tính $AB$ (cm).', 11, 'Nhập số', '', '$11\\ \\text{cm}$.', 'b08'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['Qua 2 điểm phân biệt có đúng 1 đường thẳng.', true, 'Đúng.'],
+            ['Góc bẹt có số đo $180^\\circ$.', true, 'Đúng.'],
+            ['Hai đường thẳng cắt nhau có 1 điểm chung.', true, 'Đúng.'],
+            ['Đoạn thẳng không có trung điểm.', false, 'Sai! Có duy nhất 1 trung điểm.']
+          ], '', 'b08')
+        ]
+      },
+
+      /* ==================== CHƯƠNG IX: DỮ LIỆU & XÁC SUẤT THỰC NGHIỆM ==================== */
+      {
+        id: 'b09', ch: 'c9', kind: 'lesson', num: 'CĐ9',
+        title: 'Dữ liệu, Biểu đồ cột & Xác suất thực nghiệm',
+        desc: 'Phân loại dữ liệu, đọc bảng thống kê, biểu đồ cột và tính xác suất thực nghiệm (20 câu).',
+        theory: [
+          { t: 'Công thức xác suất thực nghiệm', b: 'Khi thực hiện $n$ lần thử, sự kiện $A$ xảy ra $k$ lần thì: $$\\text{Xác suất thực nghiệm của } A = \\dfrac{k}{n}$$' + SVG_BARCHART, tip: 'Luôn có $0 \\le \\dfrac{k}{n} \\le 1$.' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Dữ liệu nào sau đây là <b>dữ liệu số</b>?', ['Chiều cao (cm)', 'Tên các bạn trong lớp', 'Màu sắc yêu thích', 'Môn thể thao yêu thích'], 'A', 'Dữ liệu số biểu diễn bằng các con số.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Dữ liệu nào sau đây <b>không phải</b> là dữ liệu số?', ['Tên các loài hoa', 'Cân nặng (kg)', 'Điểm kiểm tra Toán', 'Số học sinh trong lớp'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Khi gieo một đồng xu $1$ lần, kết quả nào có thể xảy ra?', ['Mặt sấp (S) hoặc Mặt ngửa (N)', 'Số chấm từ 1 đến 6', 'Chỉ mặt sấp', 'Không có kết quả'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Khi gieo một con xúc xắc $1$ lần, có bao nhiêu kết quả có thể xảy ra?', ['$6$', '$2$', '$4$', '$12$'], 'A', 'Từ 1 chấm đến 6 chấm.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Trong biểu đồ cột, chiều cao của mỗi cột biểu diễn:', ['Số lượng (tần số) của đối tượng', 'Tên đối tượng', 'Màu sắc', 'Thứ tự bảng chữ cái'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q6', 'TH', 'Gieo đồng xu $10$ lần, thấy mặt sấp xuất hiện $6$ lần. Xác suất thực nghiệm ra mặt sấp là:', ['$0,6$', '$0,4$', '$6$', '$10$'], 'A', 'Lấy $\\dfrac{6}{10}$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Gieo xúc xắc $20$ lần, thấy mặt $6$ chấm xuất hiện $4$ lần. Xác suất thực nghiệm là:', ['$0,2$', '$0,4$', '$0,25$', '$0,5$'], 'A', 'Lấy $\\dfrac{4}{20}$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Trong hộp có 1 bút xanh, 1 bút đỏ. Rút ngẫu nhiên 1 bút thì sự kiện “rút được bút tím” là:', ['Không thể xảy ra', 'Chắc chắn xảy ra', 'Có thể xảy ra', 'Xác suất bằng 1'], 'A', 'Trong hộp không có bút tím.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Khi gieo một con xúc xắc, sự kiện “xuất hiện số chấm nhỏ hơn $7$” là:', ['Chắc chắn xảy ra', 'Không thể xảy ra', 'Hiếm khi xảy ra', 'Có thể xảy ra'], 'A', 'Mọi mặt đều từ 1 đến 6 chấm.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Bảng kiểm đếm của An có 15 học sinh nam và 20 học sinh nữ. Tổng số học sinh lớp An là:', ['$35$', '$30$', '$25$', '$40$'], 'A', '$15 + 20$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Thực hiện $50$ lần tung đồng xu, mặt ngửa xuất hiện $25$ lần. Tính xác suất thực nghiệm (số thập phân).', 0.5, 'Ví dụ: 0,5', '$\\dfrac{25}{50}$.', '$0,5$.'),
+          sh('q12', 'NB', 'Bắn cung $20$ lần, trúng hồng tâm $12$ lần. Tính xác suất thực nghiệm bắn trúng (số thập phân).', 0.6, 'Ví dụ: 0,6', '$\\dfrac{12}{20}$.', '$0,6$.'),
+          sh('q13', 'NB', 'Nếu sự kiện $A$ xảy ra $8$ lần trong $10$ lần thử thì số lần $A$ <b>không</b> xảy ra là:', 2, 'Nhập số', '$10 - 8$.', '$2$ lần.'),
+          sh('q14', 'TH', 'Gieo đồng xu $40$ lần, mặt sấp xuất hiện $18$ lần. Số lần mặt ngửa xuất hiện là:', 22, 'Nhập số', '$40 - 18$.', '$22$ lần.'),
+          sh('q15', 'TH', 'Lấy bóng $100$ lần, được bóng đỏ $35$ lần. Tính xác suất thực nghiệm lấy được bóng đỏ (số thập phân).', 0.35, 'Ví dụ: 0,35', '$\\dfrac{35}{100}$.', '$0,35$.'),
+          sh('q16', 'VD', 'Thực hiện $20$ lần thử, sự kiện $A$ có xác suất thực nghiệm là $0,4$. Hỏi $A$ xảy ra bao nhiêu lần?', 8, 'Nhập số', '$20 \\cdot 0,4$.', '<b>8</b> lần.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai về xác suất thực nghiệm:', [
+            ['Xác suất thực nghiệm luôn $\\ge 0$.', true, 'Đúng.'],
+            ['Xác suất thực nghiệm luôn $\\le 1$.', true, 'Đúng.'],
+            ['Công thức là $\\dfrac{k}{n}$ với $n$ là tổng số lần thử.', true, 'Đúng.'],
+            ['Xác suất thực nghiệm có thể bằng $2$.', false, 'Sai! Không thể lớn hơn $1$.']
+          ], 'Ôn kỹ công thức $\\dfrac{k}{n}$.'),
+          tf('q18', 'TH', 'Xét các sự kiện khi gieo 1 xúc xắc cân đối:', [
+            ['Ra mặt 3 chấm là sự kiện có thể xảy ra.', true, 'Đúng.'],
+            ['Ra mặt 0 chấm là sự kiện không thể.', true, 'Đúng.'],
+            ['Ra số chấm từ 1 đến 6 là sự kiện chắc chắn.', true, 'Đúng.'],
+            ['Ra số chấm chẵn là sự kiện không thể.', false, 'Sai! Có 2, 4, 6 chấm.']
+          ], 'Phân biệt chắc chắn / có thể / không thể.'),
+          mt('q19', 'NB', 'Nối đúng loại dữ liệu với ví dụ:', [
+            ['Dữ liệu số', 'Điểm Toán (8; 9; 10)'],
+            ['Không phải dữ liệu số', 'Tên môn học'],
+            ['Sự kiện chắc chắn', 'Xúc xắc ra số chấm ≤ 6'],
+            ['Sự kiện không thể', 'Xúc xắc ra mặt 7 chấm']
+          ], 'Tổng kết lý thuyết Chương IX.'),
+          mt('q20', 'TH', 'Nối đúng tỉ lệ $k/n$ với xác suất thực nghiệm:', [
+            ['$k = 5,\\ n = 10$', '0,5'],
+            ['$k = 1,\\ n = 4$', '0,25'],
+            ['$k = 3,\\ n = 10$', '0,3'],
+            ['$k = 8,\\ n = 10$', '0,8']
+          ], 'Luyện chia nhanh số thập phân.')
+        ]
+      },
+      {
+        id: 'tx9', ch: 'c9', kind: 'exam', num: 'Đề TX9', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương IX (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Tung đồng xu $20$ lần, mặt sấp ra $9$ lần. Số lần mặt ngửa xuất hiện là:', 11, 'Nhập số', '', '$20 - 9 = 11$.', 'b09'),
+          sh('q2', 'NB', 'Thực hiện $10$ lần thử, sự kiện $A$ ra $4$ lần. Xác suất thực nghiệm là:', 0.4, 'Ví dụ: 0,4', '', '$0,4$.', 'b09'),
+          mcq('q3', 'NB', 'Dữ liệu nào sau đây là dữ liệu số?', ['Số học sinh vắng', 'Tên học sinh', 'Quê quán', 'Thứ trong tuần'], 'A', '', 'Chọn <b>A</b>.', 'b09'),
+          sh('q4', 'TH', 'Trong $50$ lần thử, $A$ có xác suất thực nghiệm $0,2$. Hỏi $A$ xảy ra mấy lần?', 10, 'Nhập số', '', '$50\\cdot 0,2 = 10$.', 'b09'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['Xác suất thực nghiệm luôn $\\ge 0$.', true, 'Đúng.'],
+            ['Xác suất thực nghiệm luôn $\\le 1$.', true, 'Đúng.'],
+            ['Gieo xúc xắc có 6 kết quả có thể xảy ra.', true, 'Đúng.'],
+            ['Biểu đồ cột không dùng để biểu diễn số lượng.', false, 'Sai! Dùng để so sánh số lượng rất trực quan.']
+          ], '', 'b09')
+        ]
+      }
+    ];
+
+    /* ==================== TRẠNG THÁI, CHẤM BÀI & RENDER ==================== */
+    let state = loadState(), timerHandle = null, remainingSec = 0, openHints = {};
+    function toggleHint(key) { openHints[key] = !openHints[key]; render(); }
+    function getDefaultState() { return { activeTab: 'catalog', activeId: 'b06', expanded: { c6: true, c7: true, c8: false, c9: false }, fontSize: 'md', studentName: '', studentClass: '6A1', progress: {}, examHistory: [] }; }
+    function loadState() { try { const r = localStorage.getItem(STORE_KEY); return r ? Object.assign(getDefaultState(), JSON.parse(r)) : getDefaultState(); } catch (e) { return getDefaultState(); } }
+    function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function ensureProg(id) { if (!state.progress[id]) state.progress[id] = { ans: {}, submitted: false, score: 0, right: 0, wrongRefs: [], shuffleMap: {} }; return state.progress[id]; }
+    function getModule(id) { return MODULES.find(m => m.id === id) || MODULES[0]; }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2800); }
+    function cycleFont() { const o = ['sm','md','lg']; state.fontSize = o[(o.indexOf(state.fontSize)+1)%3]; saveState(); showToast('Cỡ chữ: ' + state.fontSize.toUpperCase()); render(); }
+    function fontCls() { return state.fontSize === 'sm' ? 'text-xs' : (state.fontSize === 'lg' ? 'text-[15.5px]' : 'text-[13.5px]'); }
+    function stopExamTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } const b = document.getElementById('examTimerBar'); if (b) b.classList.add('hidden'); }
+    function startExamTimer(min, id) {
+      stopExamTimer(); remainingSec = (min || 15) * 60;
+      const b = document.getElementById('examTimerBar'), t = document.getElementById('examTimerText');
+      if (b) b.classList.remove('hidden');
+      const u = () => { if (t) t.textContent = String(Math.floor(remainingSec/60)).padStart(2,'0') + ':' + String(remainingSec%60).padStart(2,'0'); };
+      u();
+      timerHandle = setInterval(() => { remainingSec--; if (remainingSec <= 0) { stopExamTimer(); showToast('Hết giờ! Hệ thống tự nộp bài.'); submitExam(id); } else u(); }, 1000);
+    }
+    function openModule(id, tab) {
+      const m = getModule(id); state.activeId = id;
+      if (m.kind === 'exam') {
+        const p = ensureProg(id); state.activeTab = 'quiz';
+        if (!p.submitted) {
+          p.ans = {}; p.shuffleMap = {};
+          m.questions.forEach(q => { if (q.type === 'mcq') { const a = q.options.map((_, i) => i); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } p.shuffleMap[q.id] = a; } });
+          startExamTimer(m.durationMin || 15, id);
+        } else stopExamTimer();
+      } else { stopExamTimer(); state.activeTab = tab || 'theory'; }
+      saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goCatalog() { stopExamTimer(); state.activeTab = 'catalog'; saveState(); render(); }
+    function switchTab(t) { if (t !== 'quiz') stopExamTimer(); state.activeTab = t; saveState(); render(); }
+    function toggleCh(cid) { state.expanded[cid] = !state.expanded[cid]; saveState(); render(); }
+    function checkSingle(mid, qid) {
+      const m = getModule(mid), q = m.questions.find(x => x.id === qid); if (!q) return;
+      const p = ensureProg(mid), a = p.ans[qid] || {}; let ratio = 0;
+      if (q.type === 'mcq') { if (!a.val) { showToast('Hãy chọn 1 đáp án nhé!'); return; } ratio = a.val === q.correct ? 1 : 0; }
+      else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'); if (!raw) { showToast('Hãy nhập đáp số!'); return; } const num = Number(raw); ratio = (!isNaN(num) && Math.abs(num - Number(q.answer)) < 0.02) ? 1 : 0; }
+      else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); ratio = ok / q.items.length; }
+      else if (q.type === 'match') { let ok = 0, mm = a.match || {}; q.pairs.forEach((pr,i) => { if (mm[i] === pr[1]) ok++; }); ratio = ok / q.pairs.length; }
+      a.checked = true; a.ratio = ratio; p.ans[qid] = a; saveState();
+      showToast(ratio === 1 ? 'Chính xác tuyệt đối!' : (ratio > 0 ? 'Đúng ' + Math.round(ratio*100) + '%' : 'Chưa đúng — xem gợi ý nhé!'));
+      render();
+    }
+    function submitExam(eid) {
+      stopExamTimer(); const m = getModule(eid), p = ensureProg(eid); let pts = 0; const wr = new Set();
+      m.questions.forEach(q => {
+        const a = p.ans[q.id] || {}; let r = 0;
+        if (q.type === 'mcq') r = a.val === q.correct ? 1 : 0;
+        else if (q.type === 'short') { const raw = String(a.val||'').trim().replace(/\s+/g,'').replace(',','.'), n = Number(raw); r = (raw !== '' && !isNaN(n) && Math.abs(n - Number(q.answer)) < 0.02) ? 1 : 0; }
+        else if (q.type === 'tf') { let ok = 0, tm = a.tf || {}; q.items.forEach((it,i) => { if (tm[i] === it[1]) ok++; }); r = ok / q.items.length; }
+        a.checked = true; a.ratio = r; p.ans[q.id] = a; pts += r; if (r < 1 && q.ref) wr.add(q.ref);
+      });
+      const sc = Math.round(((pts / m.questions.length) * 10) * 4) / 4;
+      p.submitted = true; p.score = sc; p.right = Math.round(pts*10)/10; p.wrongRefs = Array.from(wr);
+      state.examHistory.unshift({ id: m.id, num: m.num, score: sc, date: new Date().toLocaleDateString('vi-VN') });
+      saveState(); showToast('Đã chấm điểm: ' + sc + ' / 10'); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function retakeExam(eid) { const p = ensureProg(eid); p.submitted = false; p.ans = {}; saveState(); openModule(eid, 'quiz'); }
+    function setMcq(mid, qid, l) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: l }); saveState(); render(); }
+    function setShort(mid, qid, v) { const p = ensureProg(mid); p.ans[qid] = Object.assign(p.ans[qid]||{}, { val: v }); saveState(); }
+    function setTf(mid, qid, i, b) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.tf = Object.assign({}, a.tf||{}, { [i]: b }); p.ans[qid] = a; saveState(); render(); }
+    function setMatch(mid, qid, i, v) { const p = ensureProg(mid), a = p.ans[qid]||{}; a.match = Object.assign({}, a.match||{}, { [i]: v }); p.ans[qid] = a; saveState(); }
+
+    function renderCatalog() {
+      let tq = 0, te = 0; MODULES.forEach(m => { tq += m.questions.length; if (m.kind === 'exam') te++; });
+      const chHtml = CHAPTERS.map(ch => {
+        const list = MODULES.filter(m => m.ch === ch.id), open = !!state.expanded[ch.id];
+        const items = list.map(m => {
+          const ex = m.kind === 'exam', p = ensureProg(m.id);
+          return '<button type="button" onclick="openModule(\''+m.id+'\')" class="w-full text-left p-3 rounded-2xl border '+(ex?'bg-rose-50 border-rose-200':'bg-white border-slate-200')+' flex items-center gap-3">'
+            + '<div class="w-11 h-11 rounded-xl flex items-center justify-center text-[10.5px] font-black shrink-0 '+(ex?'bg-rose-600 text-white':'bg-sky-100 text-sky-800')+'">'+m.num.replace('Đề ','')+'</div>'
+            + '<div class="min-w-0 flex-1"><div class="text-[13px] font-extrabold '+(ex?'text-rose-900':'text-slate-900')+'">'+m.title+'</div><div class="text-[11px] text-slate-500 truncate">'+m.questions.length+' câu • '+m.desc+'</div></div>'
+            + (ex && p.submitted ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">'+p.score+' đ</span>' : '<span class="text-slate-400 text-xs font-bold">→</span>')
+            + '</button>';
+        }).join('');
+        return '<div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"><button type="button" onclick="toggleCh(\''+ch.id+'\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between bg-sky-50/70"><div><div class="text-[10.5px] font-black text-sky-700">'+ch.code+'</div><div class="text-[13.5px] font-extrabold text-slate-900">'+ch.title+'</div><div class="text-[11px] text-slate-500">'+ch.sub+'</div></div><span class="text-xs font-black text-slate-500">'+(open?'▲':'▼')+'</span></button>'+(open?'<div class="p-3 space-y-2 border-t border-slate-100">'+items+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in"><div class="grid grid-cols-3 gap-2"><div class="bg-white border border-sky-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-sky-800">4</b><span class="text-[10px] font-bold text-slate-500">Chuyên đề</span></div><div class="bg-white border border-rose-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-rose-600">'+te+'</b><span class="text-[10px] font-bold text-slate-500">Đề TX 15\'</span></div><div class="bg-white border border-emerald-200 rounded-2xl p-2.5 text-center"><b class="block text-base font-black text-emerald-700">'+tq+'</b><span class="text-[10px] font-bold text-slate-500">Câu hỏi</span></div></div>'+chHtml+'</div>';
+    }
+    function renderTheory(m) {
+      if (m.kind === 'exam') return '<div class="bg-white rounded-3xl p-5 text-center border border-slate-200 space-y-3 fade-in"><div class="text-3xl">⏱️</div><div class="font-black">'+m.title+'</div><button type="button" onclick="openModule(\''+m.id+'\',\'quiz\')" class="w-full py-3 rounded-2xl bg-rose-600 text-white text-sm font-extrabold">Bắt đầu làm đề ngay</button></div>';
+      return '<div class="space-y-3 fade-in">'+(m.theory||[]).map((t,i)=>'<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2"><div class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10.5px] font-extrabold">Thẻ '+(i+1)+' • '+t.t+'</div><div class="'+fontCls()+' leading-relaxed text-slate-800">'+t.b+'</div>'+(t.tip?'<div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-[11.5px] text-amber-900"><b>💡 Mẹo nhớ:</b> '+t.tip+'</div>':'')+'</div>').join('')+'<button type="button" onclick="switchTab(\'quiz\')" class="w-full py-3.5 rounded-2xl bg-sky-700 text-white text-sm font-extrabold shadow-md">Sang phần Luyện tập ('+m.questions.length+' câu) →</button></div>';
+    }
+    function renderQuiz(m) {
+      const p = ensureProg(m.id), ex = m.kind === 'exam', lock = ex && !p.submitted;
+      const head = (ex && p.submitted)
+        ? '<div class="bg-gradient-to-br from-emerald-700 to-teal-600 text-white rounded-3xl p-4 text-center space-y-2"><div class="text-xs font-bold">KẾT QUẢ KIỂM TRA TX</div><div class="text-4xl font-black">'+p.score+'<span class="text-lg"> / 10</span></div><div class="text-xs">Đạt '+p.right+'/'+m.questions.length+' câu</div>'+(p.wrongRefs.length?'<div class="flex flex-wrap justify-center gap-1.5">'+p.wrongRefs.map(r=>'<button type="button" onclick="openModule(\''+r+'\',\'theory\')" class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">Ôn lại '+r.toUpperCase()+' →</button>').join('')+'</div>':'')+'<button type="button" onclick="retakeExam(\''+m.id+'\')" class="mt-1 px-4 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold">↺ Làm lại đề</button></div>'
+        : (ex ? '<div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs text-rose-900"><b>Chế độ kiểm tra:</b> Đã tạm khóa Gợi ý &amp; xáo đáp án A/B/C/D.</div>' : '');
+      const qs = m.questions.map((q,idx) => {
+        const a = p.ans[q.id]||{}, sc = !!a.checked; let body = '';
+        if (q.type === 'mcq') {
+          const L = ['A','B','C','D'], ord = (p.shuffleMap && p.shuffleMap[q.id]) ? p.shuffleMap[q.id] : q.options.map((_,i)=>i);
+          body = '<div class="space-y-2 mt-2">'+ord.map((oi,di)=>{ const ol=L[oi], sel=a.val===ol; let c='bg-slate-50 border-slate-200 text-slate-800'; if(sc && ol===q.correct) c='bg-emerald-50 border-emerald-500 text-emerald-900 font-bold'; else if(sc && sel) c='bg-rose-50 border-rose-400 text-rose-900'; else if(sel) c='bg-sky-50 border-sky-500 text-sky-900 font-bold'; return '<button type="button" '+(p.submitted?'disabled':'')+' onclick="setMcq(\''+m.id+'\',\''+q.id+'\',\''+ol+'\')" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs flex gap-2 items-center '+c+'"><span class="w-6 h-6 rounded-lg bg-white border flex items-center justify-center font-black shrink-0">'+L[di]+'</span><span>'+q.options[oi]+'</span></button>'; }).join('')+'</div>';
+        } else if (q.type === 'short') {
+          body = '<div class="mt-2"><input type="text" '+(p.submitted?'disabled':'')+' value="'+(a.val||'')+'" oninput="setShort(\''+m.id+'\',\''+q.id+'\',this.value)" placeholder="'+q.placeholder+'" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50"/></div>';
+        } else if (q.type === 'tf') {
+          const tm = a.tf||{};
+          body = '<div class="space-y-2 mt-2">'+q.items.map((it,i)=>{ const v=tm[i]; return '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs"><div><b>'+String.fromCharCode(97+i)+')</b> '+it[0]+'</div><div class="flex gap-2"><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',true)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===true?'bg-sky-600 text-white border-sky-600':'bg-white text-slate-700')+'">Đúng</button><button type="button" '+(p.submitted?'disabled':'')+' onclick="setTf(\''+m.id+'\',\''+q.id+'\','+i+',false)" class="flex-1 py-1.5 rounded-lg border font-bold '+(v===false?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-700')+'">Sai</button></div>'+(sc?'<div class="text-[11px] font-semibold '+(v===it[1]?'text-emerald-700':'text-rose-700')+'">'+(v===it[1]?'✓ ':'✗ ')+it[2]+'</div>':'')+'</div>'; }).join('')+'</div>';
+        } else if (q.type === 'match') {
+          const mm = a.match||{}, rs = q.pairs.map(pr=>pr[1]);
+          body = '<div class="space-y-2 mt-2">'+q.pairs.map((pr,i)=>'<div class="p-2.5 rounded-xl bg-slate-50 border flex flex-col gap-1.5 text-xs"><div class="font-bold">'+pr[0]+'</div><select onchange="setMatch(\''+m.id+'\',\''+q.id+'\','+i+',this.value)" class="px-2.5 py-2 rounded-lg border bg-white text-xs"><option value="">— Chọn ý tương ứng —</option>'+rs.map(r=>'<option value="'+r+'" '+(mm[i]===r?'selected':'')+'>'+r+'</option>').join('')+'</select></div>').join('')+'</div>';
+        }
+        const bl = q.level==='NB'?'bg-emerald-100 text-emerald-800':(q.level==='TH'?'bg-sky-100 text-sky-800':'bg-amber-100 text-amber-800');
+        return '<div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm"><div class="flex justify-between mb-1.5"><span class="text-[11px] font-black text-slate-500">CÂU '+(idx+1)+'</span><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold '+bl+'">'+q.level+'</span></div><div class="'+fontCls()+' font-semibold text-slate-900 leading-relaxed">'+q.prompt+'</div>'+body+(!ex?'<div class="mt-3 flex gap-2"><button type="button" onclick="checkSingle(\''+m.id+'\',\''+q.id+'\')" class="flex-1 py-2 rounded-xl bg-sky-700 text-white text-xs font-extrabold">Kiểm tra</button>'+(q.hint?'<button type="button" onclick="toggleHint(\''+m.id+'_'+q.id+'\')" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">💡 '+(openHints[m.id+'_'+q.id]?'Ẩn gợi ý':'Gợi ý')+'</button>':'')+'</div>':'')+(!ex&&openHints[m.id+'_'+q.id]&&q.hint?'<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-900 leading-relaxed"><b>💡 Gợi ý:</b> '+q.hint+'</div>':'')+(sc&&q.sol?'<div class="mt-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900"><b>Giải nhanh:</b> '+q.sol+'</div>':'')+'</div>';
+      }).join('');
+      return '<div class="space-y-3 fade-in">'+head+qs+(lock?'<button type="button" onclick="submitExam(\''+m.id+'\')" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-sm font-extrabold shadow-md">📤 Nộp bài &amp; Chấm điểm (thang 10)</button>':'')+'</div>';
+    }
+    function renderResult() {
+      const h = state.examHistory.length===0 ? '<div class="text-xs text-slate-500 text-center py-4">Chưa có lịch sử làm Đề TX.</div>' : state.examHistory.map(x=>'<div class="flex justify-between p-2.5 rounded-xl bg-slate-50 border text-xs"><div><b>'+x.num+'</b> • <span class="text-slate-500">'+x.date+'</span></div><span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-black">'+x.score+' / 10</span></div>').join('');
+      return '<div class="space-y-3 fade-in"><div class="bg-white rounded-3xl p-4 border space-y-2.5"><div class="text-xs font-black text-slate-700">THÔNG TIN HỌC SINH</div><input type="text" value="'+(state.studentName||'')+'" oninput="state.studentName=this.value;saveState();" placeholder="Nhập họ và tên..." class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/><input type="text" value="'+(state.studentClass||'')+'" oninput="state.studentClass=this.value;saveState();" placeholder="Lớp (vd: 6A1)" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold bg-slate-50"/></div><div class="bg-white rounded-3xl p-4 border space-y-2"><div class="text-xs font-black text-slate-700">LỊCH SỬ KIỂM TRA TX 15 PHÚT</div>'+h+'</div><button type="button" onclick="localStorage.removeItem(STORE_KEY);state=getDefaultState();render();showToast(\'Đã đặt lại tiến độ!\');" class="w-full py-2.5 rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold">↺ Đặt lại tiến độ trên máy</button></div>';
+    }
+    function renderMathIn(el) { if (!el || typeof renderMathInElement !== 'function') return; try { renderMathInElement(el, { delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false }); } catch (e) {} }
+    function render() {
+      const m = getModule(state.activeId), main = document.getElementById('appMain');
+      document.getElementById('headerTitle').textContent = state.activeTab==='catalog' ? 'Toán 6 — Tập 2 (KNTT)' : m.num+': '+m.title;
+      document.getElementById('headerSub').textContent = state.activeTab==='catalog' ? 'Toán Mr. Minh • Tự học – Vươn xa' : (m.kind==='exam'?'Phòng kiểm tra TX • Thang 10':'Lý thuyết chuẩn SGK & bài tập thực chiến');
+      ['navCatalog','navTheory','navQuiz','navResult'].forEach(id=>document.getElementById(id).classList.remove('active'));
+      if (state.activeTab==='catalog') { document.getElementById('navCatalog').classList.add('active'); main.innerHTML = renderCatalog(); }
+      else if (state.activeTab==='theory') { document.getElementById('navTheory').classList.add('active'); main.innerHTML = renderTheory(m); }
+      else if (state.activeTab==='quiz') { document.getElementById('navQuiz').classList.add('active'); main.innerHTML = renderQuiz(m); }
+      else { document.getElementById('navResult').classList.add('active'); main.innerHTML = renderResult(); }
+      renderMathIn(main);
+    }
+    window.addEventListener('DOMContentLoaded', render);
+    window.addEventListener('load', () => renderMathIn(document.getElementById('appMain')));
+  </script>
+</body>
+</html>
