@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Toán Mr. Minh THCS" />
+  <title>Toán Mr. Minh — THCS 6, 7, 8, 9 (KNTT)</title>
+
+  <!-- Khai báo PWA & Biểu tượng ứng dụng -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+
+  <!-- Font Inter sắc nét cho tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #dbeafe 0%, #f1f5f9 100%);
+      color: var(--ink);
+    }
+
+    .app {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 540px) {
+      body { padding: 18px 12px; }
+      .app {
+        min-height: calc(100vh - 36px);
+        border-radius: 30px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+      }
+    }
+
+    /* ================= HERO HEADER ================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
+      color: #ffffff;
+      padding: 22px 18px 26px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.24);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+
+    .brand-logo svg { width: 100%; height: 100%; display: block; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      color: #e0f2fe;
+    }
+
+    .hero h1 {
+      margin: 5px 0 2px;
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-sub {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.48;
+    }
+
+    .status-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #d1fae5;
+    }
+
+    .status-pill.soft {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #f1f5f9;
+    }
+
+    /* ================= THỐNG KÊ 3 CỘT ================= */
+    .stats-wrap {
+      margin: -14px 14px 0;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 11px 6px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .stat-card b {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      color: #1e3a8a;
+      line-height: 1.15;
+    }
+
+    .stat-card span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    main {
+      flex: 1;
+      padding: 14px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .zalo-warn {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #991b1b;
+      line-height: 1.48;
+    }
+    .zalo-warn.show { display: block; }
+
+    .install-box {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: 18px;
+      padding: 12px 14px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .install-box.show { display: flex; }
+    .install-box .txt { font-size: 12px; color: #78350f; line-height: 1.4; }
+    .btn-install {
+      border: none;
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 0;
+    }
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: #475569;
+    }
+    .section-note { font-size: 11px; font-weight: 600; color: #94a3b8; }
+
+    /* ================= THẺ KHỐI 6 (ĐANG MỞ) ================= */
+    .g6-card {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 58%, #06b6d4 100%);
+      border-radius: 22px;
+      padding: 15px;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .g-head { display: flex; align-items: center; gap: 13px; }
+    .g-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-radius: 14px;
+      padding: 11px 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: transform 0.12s ease;
+    }
+    .g-btn:active { transform: scale(0.97); }
+    .g-btn span { display: block; font-size: 10.2px; font-weight: 600; opacity: 0.92; margin-top: 2px; }
+
+    /* ================= THẺ KHÓA TẠM 7 - 8 - 9 ================= */
+    .grade-card {
+      width: 100%;
+      border: none;
+      border-radius: 22px;
+      padding: 14px 15px;
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      opacity: 0.88;
+      transition: transform 0.12s ease;
+    }
+    .grade-card:active { transform: scale(0.985); }
+    .g7 { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
+    .g8 { background: linear-gradient(135deg, #475569 0%, #64748b 100%); }
+    .g9 { background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%); }
+
+    .grade-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .grade-info { flex: 1; min-width: 0; }
+    .grade-info h2 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.25; }
+    .grade-info p { margin: 3px 0 0; font-size: 11.6px; opacity: 0.92; line-height: 1.38; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.18);
+      font-size: 10px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .chip.gold { background: rgba(251, 191, 36, 0.95); color: #451a03; }
+    .grade-arrow { font-size: 17px; opacity: 0.9; flex-shrink: 0; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .feat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 12px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .feat-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .feat-card b { display: block; font-size: 12px; font-weight: 800; color: #0f172a; }
+    .feat-card span { display: block; font-size: 10.5px; color: #64748b; line-height: 1.32; margin-top: 2px; }
+
+    .tip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 12px 13px;
+      font-size: 11.8px;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    .notice {
+      display: none;
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
+      max-width: 448px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      z-index: 60;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      padding: 4px 14px 18px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-logo" title="Toán Mr. Minh">
+          <!-- Logo SVG chuẩn 3 nét màu Toán Mr. Minh -->
+          <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Toán Mr. Minh">
+            <polygon points="8,70 25,38 42,70" fill="#3b28cc"/>
+            <polygon points="34,21 53,21 79,70 57,70 36,30 28,30" fill="#0066ff"/>
+            <polygon points="68,21 87,21 113,70 91,70 70,30 62,30" fill="#00ccff"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <span class="hero-badge">THCS 6 – 7 – 8 – 9 • BỘ KNTT</span>
+          <h1>Toán Mr. Minh</h1>
+          <div style="font-size:11.5px; font-weight:700; color:#bae6fd; letter-spacing:0.3px;">Tự học – Vươn xa</div>
+        </div>
+      </div>
+      <p class="hero-sub">Lý thuyết chuẩn SGK, công thức KaTeX sắc nét, hình vẽ trực quan &amp; luyện tập đủ 20 câu/bài cho học sinh THCS.</p>
+      <div class="status-row">
+        <span class="status-pill">● Đang mở Toán 6</span>
+        <span class="status-pill soft">4 dạng chuẩn • Hộp gợi ý KaTeX</span>
+      </div>
+    </header>
+
+    <section class="stats-wrap">
+      <div class="stat-card"><b>9</b><span>Chương Toán 6</span></div>
+      <div class="stat-card"><b>20+</b><span>Câu mỗi bài</span></div>
+      <div class="stat-card"><b>9</b><span>Đề TX 15'</span></div>
+    </section>
+
+    <main>
+      <div id="zaloWarn" class="zalo-warn">
+        <b>⚠️ Bạn đang mở trong Zalo nên chưa thấy nút Cài App!</b><br />
+        Chạm dấu <b>⋮</b> (3 chấm đứng, góc trên phải) → chọn <b>Mở bằng trình duyệt</b> để cài biểu tượng App ra màn hình chính nhé.
+      </div>
+
+      <div id="installBox" class="install-box">
+        <div class="txt"><b>Cài lên điện thoại</b> để mở nhanh toàn màn hình như ứng dụng thật.</div>
+        <button type="button" id="btnInstall" class="btn-install">Cài App</button>
+      </div>
+
+      <div class="section-head">
+        <span class="section-title">Chọn khối lớp THCS</span>
+        <span class="section-note">Chạm để mở</span>
+      </div>
+
+      <!-- Khối 6 (ĐÃ TÁCH 2 NÚT TẬP 1 / TẬP 2) -->
+      <div class="g6-card">
+        <div class="g-head">
+          <div class="grade-num">6</div>
+          <div class="grade-info">
+            <h2>Toán 6 — Kết nối tri thức</h2>
+            <p>Số tự nhiên, chia hết, số nguyên, hình phẳng, phân số, số thập phân &amp; xác suất</p>
+            <div class="chip-row">
+              <span class="chip gold">★ Đang triển khai</span>
+              <span class="chip">9 chương</span>
+              <span class="chip">2 tập sạch</span>
+            </div>
+          </div>
+        </div>
+        <div class="g-actions">
+          <button type="button" class="g-btn" onclick="openApp('./toan6_tap1.html', 'Toán 6 Tập 1')">
+            Tập 1 • HK 1 →
+            <span>Chương I–V</span>
+          </button>
+          <button type="button" class="g-btn" onclick="openApp('./toan6_tap2.html', 'Toán 6 Tập 2')">
+            Tập 2 • HK 2 →
+            <span>Chương VI–IX</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Khối 7, 8, 9 (lộ trình mở rộng tiếp theo) -->
+      <button type="button" class="grade-card g7" onclick="showNotice('Toán 7 KNTT đang trong lộ trình xây dựng tiếp theo sau Toán 6!')">
+        <div class="grade-num">7</div>
+        <div class="grade-info">
+          <h2>Toán 7 — Kết nối tri thức</h2>
+          <p>Số hữu tỉ, số thực, tam giác bằng nhau, đa thức &amp; xác suất</p>
+          <div class="chip-row"><span class="chip">🔒 Sắp ra mắt</span></div>
+        </div>
+        <div class="grade-arrow">🔒</div>
+      </button>
+
+      <button type="button" class="grade-card g8" onclick="showNotice('Toán 8 KNTT đang trong lộ trình xây dựng tiếp theo!')">
+        <div class="grade-num">8</div>
+        <div class="grade-info">
+          <h2>Toán 8 — Kết nối tri thức</h2>
+          <p>Đa thức, hằng đẳng thức, tứ giác, định lí Thalès &amp; hàm số bậc nhất</p>
+          <div class="chip-row"><span class="chip">🔒 Sắp ra mắt</span></div>
+        </div>
+        <div class="grade-arrow">🔒</div>
+      </button>
+
+      <button type="button" class="grade-card g9" onclick="showNotice('Toán 9 KNTT (ưu tiên ôn thi vào 10) đang trong lộ trình xây dựng tiếp theo!')">
+        <div class="grade-num">9</div>
+        <div class="grade-info">
+          <h2>Toán 9 — Kết nối tri thức</h2>
+          <p>Hệ PT, căn thức, hệ thức lượng, đường tròn &amp; ôn thi vào lớp 10</p>
+          <div class="chip-row"><span class="chip">🔒 Sắp ra mắt</span></div>
+        </div>
+        <div class="grade-arrow">🔒</div>
+      </button>
+
+      <section class="features-grid">
+        <div class="feat-card">
+          <div class="feat-ico">📐</div>
+          <div><b>Chuẩn KaTeX &amp; SVG</b><span>Phân số dọc, góc, tia số &amp; hình phẳng rõ nét</span></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">✍️</div>
+          <div><b>4 dạng bài tập</b><span>TN, Trả lời ngắn, Đúng/Sai &amp; Nối cặp</span></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">💡</div>
+          <div><b>Gợi ý không lỗi $</b><span>Mở hộp gợi ý chuẩn công thức ngay dưới câu</span></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">⏱️</div>
+          <div><b>Đề TX 15 phút</b><span>Đếm ngược, xáo đáp án &amp; chấm điểm thang 10</span></div>
+        </div>
+      </section>
+
+      <div id="iosTip" class="tip">
+        <b>Mẹo cài App Toán Mr. Minh THCS trên điện thoại:</b><br />
+        • <b>Nếu mở từ Zalo:</b> Chạm dấu <b>⋮</b> → <b>Mở bằng trình duyệt</b>.<br />
+        • <b>Android (Chrome):</b> Bấm <b>Cài App</b> hoặc <b>⋮</b> → <b>Cài đặt ứng dụng</b>.<br />
+        • <b>iPhone (Safari):</b> Chạm <b>Chia sẻ</b> → <b>Thêm vào Màn hình chính</b>.
+      </div>
+    </main>
+
+    <footer>Toán Mr. Minh • THCS 6–7–8–9 (KNTT) • Tự học – Vươn xa</footer>
+  </div>
+
+  <div id="notice" class="notice"></div>
+
+  <script>
+    if (/Zalo/i.test(navigator.userAgent || '')) {
+      const zw = document.getElementById('zaloWarn');
+      if (zw) zw.classList.add('show');
+    }
+
+    let noticeTimer = null;
+    function showNotice(msg) {
+      const el = document.getElementById('notice');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function openApp(url) {
+      window.location.href = url;
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => null);
+      });
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBox').classList.add('show');
+    });
+
+    document.getElementById('btnInstall').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBox').classList.remove('show');
+    });
+
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      const tip = document.getElementById('iosTip');
+      if (tip) tip.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
