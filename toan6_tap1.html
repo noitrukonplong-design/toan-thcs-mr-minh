@@ -118,7 +118,10 @@
   <div class="app-shell">
     <header class="bg-gradient-to-br from-slate-900 via-sky-900 to-sky-600 text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-lg sticky top-0 z-30">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goCatalog()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base font-black shrink-0" title="Về mục lục">←</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="window.location.href='./index.html'" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-black" title="Về trang chủ chọn khối">🏠</button>
+          <button type="button" onclick="goCatalog()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-base font-black" title="Về mục lục">←</button>
+        </div>
         <div class="min-w-0 flex-1 text-center">
           <div id="headerTitle" class="text-[15px] font-black truncate leading-tight">Toán 6 — Tập 1 (KNTT)</div>
           <div id="headerSub" class="text-[11px] text-sky-100 truncate">Toán Mr. Minh • Tự học – Vươn xa</div>
