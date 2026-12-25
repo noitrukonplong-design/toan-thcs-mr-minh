@@ -2,7 +2,7 @@
  * SERVICE WORKER — APP PWA "TOÁN MR. MINH — THCS" (KHO: toan-thcs-mr-minh)
  * Khi cập nhật nội dung mới trên GitHub, tăng số phiên bản CACHE_NAME (v1 -> v2...)
  */
-const CACHE_NAME = 'toan-thcs-mr-minh-v5';
+const CACHE_NAME = 'toan-thcs-mr-minh-v6';
 
 const CORE_ASSETS = [
   './',
