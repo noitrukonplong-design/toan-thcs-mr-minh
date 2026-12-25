@@ -150,115 +150,870 @@
     const STORE_KEY = 'toan6_tap1_mrminh_v1';
 
     const CHAPTERS = [
-      { id: 'c1', code: 'CHƯƠNG I', title: 'Tập hợp các số tự nhiên', sub: 'Chuyên đề 1 (20 câu) + Đề kiểm tra TX1 (15 phút)' },
-      { id: 'c2', code: 'CHƯƠNG II', title: 'Tính chia hết trong tập hợp các số tự nhiên', sub: 'Chuyên đề 2 (20 câu) + Đề kiểm tra TX2 (15 phút)' },
-      { id: 'c3', code: 'CHƯƠNG III', title: 'Số nguyên', sub: 'Chuyên đề 3 (20 câu) + Đề kiểm tra TX3 (15 phút)' },
+      { id: 'c1', code: 'CHƯƠNG I', title: 'Tập hợp các số tự nhiên', sub: 'Từng bài học SGK (Bài 1–7) + Đề kiểm tra TX1 (15 phút)' },
+      { id: 'c2', code: 'CHƯƠNG II', title: 'Tính chia hết trong tập hợp các số tự nhiên', sub: 'Từng bài học SGK (Bài 8–12) + Đề kiểm tra TX2 (15 phút)' },
+      { id: 'c3', code: 'CHƯƠNG III', title: 'Số nguyên', sub: 'Từng bài học SGK (Bài 13–17) + Đề kiểm tra TX3 (15 phút)' },
       { id: 'c4', code: 'CHƯƠNG IV', title: 'Một số hình phẳng trong thực tiễn', sub: 'Chuyên đề 4 (20 câu) + Đề kiểm tra TX4 (15 phút)' },
       { id: 'c5', code: 'CHƯƠNG V', title: 'Tính đối xứng của hình phẳng trong tự nhiên', sub: 'Chuyên đề 5 (20 câu) + Đề kiểm tra TX5 (15 phút)' }
     ];
 
     /* ==================== HÌNH VẼ SVG MINH HỌA TOÁN 6 TẬP 1 ==================== */
     const SVG_SET_N = '<div class="svg-box"><svg viewBox="0 0 280 56" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">'
-      + '<line x1="18" y1="28" x2="262" y2="28" stroke="#0284c7" stroke-width="2"/>'
-      + '<polygon points="262,24 270,28 262,32" fill="#0284c7"/>'
-      + '<g font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">'
-      + '<circle cx="34" cy="28" r="3" fill="#dc2626"/><text x="34" y="45">0</text>'
-      + '<circle cx="72" cy="28" r="2.6" fill="#0284c7"/><text x="72" y="45">1</text>'
-      + '<circle cx="110" cy="28" r="2.6" fill="#0284c7"/><text x="110" y="45">2</text>'
-      + '<circle cx="148" cy="28" r="2.6" fill="#0284c7"/><text x="148" y="45">3</text>'
-      + '<circle cx="186" cy="28" r="2.6" fill="#0284c7"/><text x="186" y="45">4</text>'
-      + '<circle cx="224" cy="28" r="2.6" fill="#0284c7"/><text x="224" y="45">5</text>'
-      + '</g></svg><div class="svg-caption">Tia số biểu diễn tập hợp số tự nhiên $\\mathbb{N} = \\{0; 1; 2; 3; \\dots\\}$</div></div>';
+      + '<line x1="20" y1="30" x2="260" y2="30" stroke="#0284c7" stroke-width="2"/>'
+      + '<polygon points="260,30 252,25 252,35" fill="#0284c7"/>'
+      + '<g fill="#0c4a6e" font-size="10" font-weight="800" text-anchor="middle">'
+      + '<circle cx="30" cy="30" r="3"/><text x="30" y="48">0</text>'
+      + '<circle cx="72" cy="30" r="3"/><text x="72" y="48">1</text>'
+      + '<circle cx="114" cy="30" r="3"/><text x="114" y="48">2</text>'
+      + '<circle cx="156" cy="30" r="3"/><text x="156" y="48">3</text>'
+      + '<circle cx="198" cy="30" r="3"/><text x="198" y="48">4</text>'
+      + '<circle cx="240" cy="30" r="3"/><text x="240" y="48">5</text>'
+      + '</g></svg><div class="svg-caption">Tia số tự nhiên $\\mathbb{N} = \\{0; 1; 2; 3; \\dots\\}$</div></div>';
 
-    const SVG_INTEGERS = '<div class="svg-box"><svg viewBox="0 0 280 56" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">'
-      + '<line x1="14" y1="28" x2="266" y2="28" stroke="#0284c7" stroke-width="2"/>'
-      + '<polygon points="266,24 274,28 266,32" fill="#0284c7"/>'
+    const SVG_INTEGERS = '<div class="svg-box"><svg viewBox="0 0 280 56" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<line x1="16" y1="30" x2="264" y2="30" stroke="#334155" stroke-width="2"/>'
+      + '<polygon points="264,30 256,25 256,35" fill="#334155"/>'
       + '<g font-size="9.5" font-weight="800" text-anchor="middle">'
-      + '<circle cx="36" cy="28" r="2.5" fill="#dc2626"/><text x="36" y="45" fill="#dc2626">−3</text>'
-      + '<circle cx="70" cy="28" r="2.5" fill="#dc2626"/><text x="70" y="45" fill="#dc2626">−2</text>'
-      + '<circle cx="104" cy="28" r="2.5" fill="#dc2626"/><text x="104" y="45" fill="#dc2626">−1</text>'
-      + '<circle cx="138" cy="28" r="3.2" fill="#0f172a"/><text x="138" y="45" fill="#0f172a">0</text>'
-      + '<circle cx="172" cy="28" r="2.5" fill="#059669"/><text x="172" y="45" fill="#059669">1</text>'
-      + '<circle cx="206" cy="28" r="2.5" fill="#059669"/><text x="206" y="45" fill="#059669">2</text>'
-      + '<circle cx="240" cy="28" r="2.5" fill="#059669"/><text x="240" y="45" fill="#059669">3</text>'
-      + '</g></svg><div class="svg-caption">Trục số nguyên $\\mathbb{Z}$: số âm bên trái 0, số dương bên phải 0</div></div>';
+      + '<circle cx="38" cy="30" r="3" fill="#dc2626"/><text x="38" y="48" fill="#dc2626">−3</text>'
+      + '<circle cx="72" cy="30" r="3" fill="#dc2626"/><text x="72" y="48" fill="#dc2626">−2</text>'
+      + '<circle cx="106" cy="30" r="3" fill="#dc2626"/><text x="106" y="48" fill="#dc2626">−1</text>'
+      + '<circle cx="140" cy="30" r="3.5" fill="#0f172a"/><text x="140" y="48" fill="#0f172a">0</text>'
+      + '<circle cx="174" cy="30" r="3" fill="#0284c7"/><text x="174" y="48" fill="#0284c7">1</text>'
+      + '<circle cx="208" cy="30" r="3" fill="#0284c7"/><text x="208" y="48" fill="#0284c7">2</text>'
+      + '<circle cx="242" cy="30" r="3" fill="#0284c7"/><text x="242" y="48" fill="#0284c7">3</text>'
+      + '</g></svg><div class="svg-caption">Trục số nguyên $\\mathbb{Z}$: số bên trái luôn nhỏ hơn số bên phải</div></div>';
 
-    const SVG_SHAPES_C4 = '<div class="svg-box"><svg viewBox="0 0 280 86" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
-      + '<rect x="14" y="16" width="52" height="52" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>'
-      + '<text x="40" y="80" font-size="8.5" font-weight="800" fill="#0369a1" text-anchor="middle">Hình vuông</text>'
-      + '<polygon points="84,68 134,68 152,18 102,18" fill="#bbf7d0" stroke="#059669" stroke-width="1.8"/>'
-      + '<text x="118" y="80" font-size="8.5" font-weight="800" fill="#047857" text-anchor="middle">Bình hành</text>'
-      + '<polygon points="184,14 212,42 184,70 156,42" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>'
-      + '<text x="184" y="80" font-size="8.5" font-weight="800" fill="#b45309" text-anchor="middle">Hình thoi</text>'
-      + '<polygon points="222,68 272,68 260,20 234,20" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.8"/>'
-      + '<text x="247" y="80" font-size="8.5" font-weight="800" fill="#6d28d9" text-anchor="middle">Thang cân</text>'
-      + '</svg><div class="svg-caption">Các hình phẳng trọng tâm Chương IV Toán 6</div></div>';
+    const SVG_SHAPES_C4 = '<div class="svg-box"><svg viewBox="0 0 280 76" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="14" y="14" width="42" height="42" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>'
+      + '<rect x="74" y="18" width="56" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>'
+      + '<polygon points="156,52 198,52 212,18 170,18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>'
+      + '<polygon points="244,14 268,35 244,56 220,35" fill="#cffafe" stroke="#0891b2" stroke-width="1.6"/>'
+      + '<g font-size="8.5" font-weight="800" fill="#0f172a" text-anchor="middle">'
+      + '<text x="35" y="70">Vuông</text><text x="102" y="70">Chữ nhật</text>'
+      + '<text x="184" y="70">Bình hành</text><text x="244" y="70">Hình thoi</text>'
+      + '</g></svg><div class="svg-caption">4 hình phẳng trọng tâm Chương IV Toán 6</div></div>';
 
-    const SVG_SYM_C5 = '<div class="svg-box"><svg viewBox="0 0 280 76" class="w-full max-w-[260px] h-auto" xmlns="http://www.w3.org/2000/svg">'
-      + '<rect x="26" y="16" width="84" height="44" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>'
-      + '<line x1="68" y1="8" x2="68" y2="68" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>'
-      + '<line x1="16" y1="38" x2="120" y2="38" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>'
-      + '<text x="68" y="73" font-size="8" font-weight="800" fill="#0369a1" text-anchor="middle">2 trục đối xứng</text>'
-      + '<circle cx="210" cy="38" r="24" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>'
-      + '<circle cx="210" cy="38" r="3" fill="#dc2626"/>'
-      + '<text x="210" y="73" font-size="8" font-weight="800" fill="#0369a1" text-anchor="middle">Tâm đối xứng O</text>'
-      + '</svg><div class="svg-caption">Hình chữ nhật có 2 trục đối xứng • Hình tròn có tâm đối xứng $O$</div></div>';
+    const SVG_SYM_C5 = '<div class="svg-box"><svg viewBox="0 0 280 76" class="w-full max-w-[265px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="36" y="14" width="46" height="46" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>'
+      + '<line x1="59" y1="8" x2="59" y2="66" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>'
+      + '<line x1="30" y1="37" x2="88" y2="37" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>'
+      + '<line x1="32" y1="10" x2="86" y2="64" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 2"/>'
+      + '<line x1="86" y1="10" x2="32" y2="64" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3 2"/>'
+      + '<circle cx="152" cy="37" r="23" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>'
+      + '<circle cx="152" cy="37" r="3" fill="#dc2626"/>'
+      + '<polygon points="212,56 238,14 264,56" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>'
+      + '<line x1="238" y1="8" x2="238" y2="64" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2"/>'
+      + '<g font-size="8" font-weight="800" fill="#0369a1" text-anchor="middle">'
+      + '<text x="59" y="74">4 trục</text><text x="152" y="74">Tâm O</text><text x="238" y="74">3 trục</text>'
+      + '</g></svg><div class="svg-caption">Trục đối xứng (nét đứt đỏ) &amp; tâm đối xứng (điểm O)</div></div>';
 
+    /* Hàm tạo nhanh câu hỏi 4 dạng thức */
     function mcq(id, lvl, prompt, options, correct, hint, sol, ref) { return { id, type: 'mcq', level: lvl, prompt, options, correct, hint: hint || '', sol: sol || '', ref: ref || '' }; }
     function tf(id, lvl, prompt, items, hint, ref) { return { id, type: 'tf', level: lvl, prompt, items, hint: hint || '', ref: ref || '' }; }
     function sh(id, lvl, prompt, answer, placeholder, hint, sol, ref) { return { id, type: 'short', level: lvl, prompt, answer, placeholder: placeholder || 'Nhập số', hint: hint || '', sol: sol || '', ref: ref || '' }; }
     function mt(id, lvl, prompt, pairs, hint, ref) { return { id, type: 'match', level: lvl, prompt, pairs, hint: hint || '', ref: ref || '' }; }
 
     const MODULES = [
-      /* ==================== CHƯƠNG I ==================== */
+      /* ==================== CHƯƠNG III: TỪNG BÀI HỌC SGK (BÀI 13–17) ==================== */
       {
-        id: 'b01', ch: 'c1', kind: 'lesson', num: 'CĐ1',
-        title: 'Tập hợp, Lũy thừa & Thứ tự thực hiện phép tính',
-        desc: 'Ký hiệu ∈, ∉, tập ℕ và ℕ*, lũy thừa với số mũ tự nhiên và quy tắc ưu tiên phép tính (20 câu).',
+        id: 'b13', ch: 'c3', kind: 'lesson', num: 'B13',
+        title: 'Bài 13: Tập hợp các số nguyên',
+        desc: 'Tập hợp ℤ, trục số, số đối và so sánh các số nguyên (20 câu).',
         theory: [
-          { t: 'Tập hợp & Lũy thừa số mũ tự nhiên', b: '• $\\mathbb{N} = \\{0; 1; 2; 3; \\dots\\}$; &nbsp; $\\mathbb{N}^* = \\{1; 2; 3; \\dots\\}$.<br/>• Nhân hai lũy thừa cùng cơ số: $a^m \\cdot a^n = a^{m+n}$.<br/>• Chia hai lũy thừa cùng cơ số ($a \\ne 0, m \\ge n$): $a^m : a^n = a^{m-n}$.<br/>• Quy ước: $a^0 = 1\\ (a \\ne 0)$; &nbsp; $a^1 = a$.' + SVG_SET_N, tip: 'Thứ tự phép tính (không ngoặc): <b>Lũy thừa $\\to$ Nhân/Chia $\\to$ Cộng/Trừ</b>.' }
+          { t: 'Tập hợp số nguyên & Thứ tự trên trục số', b: '• $\\mathbb{Z} = \\{\\dots; -3; -2; -1; 0; 1; 2; 3; \\dots\\}$.<br/>• <b>Số đối</b> của $a$ là $-a$ (hai số đối nhau cách đều $0$ trên trục số).<br/>• Trên trục số nằm ngang, số bên trái luôn <b>nhỏ hơn</b> số bên phải: $-5 &lt; -2 &lt; 0 &lt; 1$.' + SVG_INTEGERS, tip: 'Số $0$ <b>không là số nguyên dương</b>, cũng <b>không là số nguyên âm</b>!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ 1:</b> Tìm số đối của các số $-7;\\ 12;\\ 0$.<br/><i>Giải:</i> Số đối của $-7$ là $7$; số đối của $12$ là $-12$; số đối của $0$ là $0$.<br/><br/><b>Ví dụ 2:</b> Sắp xếp các số $-5;\\ 2;\\ -1;\\ 0;\\ 4$ theo thứ tự tăng dần.<br/><i>Giải:</i> $-5 &lt; -1 &lt; 0 &lt; 2 &lt; 4$.', tip: 'Số nguyên âm càng xa số $0$ thì giá trị càng nhỏ!' }
         ],
         questions: [
-          mcq('q1', 'NB', 'Tập hợp các số tự nhiên khác $0$ được kí hiệu là:', ['$\\mathbb{N}^*$', '$\\mathbb{N}$', '$\\mathbb{Z}$', '$\\mathbb{Q}$'], 'A', 'Dấu sao $*$ chỉ bỏ đi số $0$.', 'Chọn <b>A</b>.'),
-          mcq('q2', 'NB', 'Số nào sau đây <b>không</b> thuộc tập $\\mathbb{N}^*$?', ['$0$', '$1$', '$5$', '$10$'], 'A', '$\mathbb{N}^*$ bắt đầu từ $1$.', 'Chọn <b>A</b>.'),
-          mcq('q3', 'NB', 'Cho tập $A = \\{1; 3; 5; 7\\}$. Khẳng định nào sau đây đúng?', ['$5 \\in A$', '$2 \\in A$', '$3 \\notin A$', '$7 \\notin A$'], 'A', 'Kiểm tra phần tử có mặt trong ngoặc nhọn.', 'Chọn <b>A</b>.'),
-          mcq('q4', 'NB', 'Viết tích $3 \\cdot 3 \\cdot 3 \\cdot 3$ dưới dạng lũy thừa:', ['$3^4$', '$4^3$', '$3 \\cdot 4$', '$12$'], 'A', 'Cơ số $3$, có $4$ thừa số.', 'Chọn <b>A</b>.'),
-          mcq('q5', 'NB', 'Kết quả của phép tính $2^3 \\cdot 2^2$ là:', ['$2^5$', '$2^6$', '$4^5$', '$4^6$'], 'A', 'Giữ nguyên cơ số $2$, cộng hai số mũ $3 + 2$.', 'Chọn <b>A</b>.'),
-          mcq('q6', 'NB', 'Kết quả của phép tính $5^6 : 5^2$ là:', ['$5^4$', '$5^3$', '$5^8$', '$1^4$'], 'A', 'Giữ nguyên cơ số $5$, trừ hai số mũ $6 - 2$.', 'Chọn <b>A</b>.'),
-          mcq('q7', 'NB', 'Giá trị của $7^0$ bằng:', ['$1$', '$0$', '$7$', 'Không xác định'], 'A', 'Quy ước $a^0 = 1$ với $a \\ne 0$.', 'Chọn <b>A</b>.'),
-          mcq('q8', 'TH', 'Chữ số La Mã XIV biểu thị số tự nhiên nào?', ['$14$', '$16$', '$15$', '$9$'], 'A', '$X = 10$ và $IV = 4$.', '$10 + 4 = 14$. Chọn <b>A</b>.'),
-          mcq('q9', 'TH', 'Trong các biểu thức không có ngoặc, phép tính nào được thực hiện <b>đầu tiên</b>?', ['Lũy thừa', 'Cộng và trừ', 'Nhân và chia', 'Từ phải sang trái'], 'A', 'Thứ tự ưu tiên: Lũy thừa $\\to$ Nhân/Chia $\\to$ Cộng/Trừ.', 'Chọn <b>A</b>.'),
-          mcq('q10', 'TH', 'Thứ tự thực hiện các dấu ngoặc là:', ['$( ) \\to [ ] \\to \\{ \\}$', '$\\{ \\} \\to [ ] \\to ( )$', '$[ ] \\to ( ) \\to \\{ \\}$', 'Tùy ý'], 'A', 'Ngoặc tròn trước, ngoặc vuông rồi ngoặc nhọn.', 'Chọn <b>A</b>.'),
-          sh('q11', 'NB', 'Tính giá trị lũy thừa $2^4$.', 16, 'Nhập số', '$2 \\cdot 2 \\cdot 2 \\cdot 2$.', '$16$.'),
-          sh('q12', 'NB', 'Tính giá trị $3^3$.', 27, 'Nhập số', '$3 \\cdot 3 \\cdot 3$.', '$27$.'),
-          sh('q13', 'NB', 'Số phần tử của tập hợp $B = \\{2; 4; 6; 8; 10\\}$ là:', 5, 'Nhập số', 'Đếm số lượng phần tử trong ngoặc nhọn.', '<b>5</b> phần tử.'),
-          sh('q14', 'TH', 'Tính nhanh giá trị biểu thức $25 \\cdot 17 \\cdot 4$.', 1700, 'Nhập số', 'Nhóm $25 \\cdot 4 = 100$ trước.', '$100 \\cdot 17 = 1700$.'),
-          sh('q15', 'TH', 'Tính giá trị $10 + 2 \\cdot 3^2$.', 28, 'Nhập số', 'Tính $3^2 = 9 \\to 2 \\cdot 9 = 18 \\to 10 + 18$.', '$28$.'),
-          sh('q16', 'VD', 'Tìm số tự nhiên $x$ biết $x + 15 = 32$.', 17, 'Nhập số', 'Lấy $32 - 15$.', '$x = 17$.'),
-          tf('q17', 'NB', 'Xét tính đúng/sai với tập hợp $\\mathbb{N}$ và $\\mathbb{N}^*$:', [
+          mcq('q1', 'NB', 'Tập hợp các số nguyên kí hiệu là:', ['$\\mathbb{Z}$', '$\\mathbb{N}$', '$\\mathbb{N}^*$', '$\\mathbb{Q}$'], 'A', 'Kí hiệu chuẩn SGK.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Số đối của số nguyên $-8$ là:', ['$8$', '$-8$', '$0$', '$\\dfrac{1}{8}$'], 'A', 'Đổi dấu trước số.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Số đối của số nguyên $15$ là:', ['$-15$', '$15$', '$0$', '$51$'], 'A', 'Đổi dấu trước số.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Số đối của số $0$ là:', ['$0$', '$1$', '$-1$', 'Không có'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Khẳng định nào sau đây <b>đúng</b> về số $0$?', ['Không là số dương, không là số âm', 'Là số nguyên dương', 'Là số nguyên âm', 'Không thuộc $\\mathbb{Z}$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Trong các số sau, số nào <b>nhỏ nhất</b>?', ['$-10$', '$-2$', '$0$', '$5$'], 'A', 'Số âm càng xa $0$ càng nhỏ.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Khẳng định nào sau đây <b>đúng</b>?', ['$-7 &lt; -3$', '$-7 &gt; -3$', '$-4 &gt; 0$', '$1 &lt; -5$'], 'A', 'Trên trục số $-7$ ở bên trái $-3$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Dãy số nào được sắp xếp theo thứ tự <b>tăng dần</b>?', ['$-5; -2; 0; 3$', '$3; 0; -2; -5$', '$-2; -5; 0; 3$', '$0; -2; -5; 3$'], 'A', 'Từ trái sang phải trên trục số.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Điểm $-3$ cách điểm $0$ trên trục số bao nhiêu đơn vị?', ['$3$', '$-3$', '$6$', '$0$'], 'A', 'Khoảng cách luôn không âm.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Số nguyên âm lớn nhất là:', ['$-1$', '$-10$', '$0$', '$-99$'], 'A', 'Nằm sát bên trái số $0$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tìm số đối của số $-12$.', 12, 'Nhập số', 'Đổi dấu trừ thành cộng.', '$12$.'),
+          sh('q12', 'NB', 'Tìm số đối của số $25$.', -25, 'Nhập số', 'Thêm dấu trừ phía trước.', '$-25$.'),
+          sh('q13', 'NB', 'Có bao nhiêu số nguyên $x$ thỏa mãn $-2 &lt; x &lt; 2$?', 3, 'Nhập số', 'Liệt kê: $-1; 0; 1$.', '<b>3</b> số.'),
+          sh('q14', 'TH', 'Có bao nhiêu số nguyên $x$ thỏa mãn $-3 \\le x \\le 2$?', 6, 'Nhập số', 'Liệt kê: $-3; -2; -1; 0; 1; 2$.', '<b>6</b> số.'),
+          sh('q15', 'TH', 'Nhiệt độ ban ngày là $4^\\circ\\text{C}$, ban đêm giảm xuống $-2^\\circ\\text{C}$. Hai nhiệt độ chênh lệch nhau bao nhiêu độ?', 6, 'Nhập số', 'Đếm từ $-2$ lên $4$.', '$6^\\circ\\text{C}$.'),
+          sh('q16', 'VD', 'Tìm số nguyên âm lớn nhất có 2 chữ số.', -10, 'Nhập số', 'Gần $0$ nhất trong các số nguyên âm có 2 chữ số.', '$-10$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai với tập $\\mathbb{Z}$:', [
+            ['$-5 \\in \\mathbb{Z}$.', true, 'Đúng.'],
+            ['$\\mathbb{N} \\subset \\mathbb{Z}$.', true, 'Đúng.'],
+            ['$0$ là số nguyên âm.', false, 'Sai! $0$ không âm không dương.'],
+            ['Số đối của $-9$ là $9$.', true, 'Đúng.']
+          ], 'Ôn chắc khái niệm tập $\\mathbb{Z}$.'),
+          tf('q18', 'TH', 'Xét thứ tự trên trục số nằm ngang:', [
+            ['Điểm $-4$ nằm bên trái điểm $-1$.', true, 'Đúng.'],
+            ['Điểm $2$ nằm bên phải điểm $-3$.', true, 'Đúng.'],
+            ['$-8 &gt; -2$.', false, 'Sai! $-8 &lt; -2$.'],
+            ['$-1$ là số nguyên âm lớn nhất.', true, 'Đúng.']
+          ], 'So sánh hai số nguyên âm.'),
+          mt('q19', 'NB', 'Nối đúng mỗi số với số đối của nó:', [
+            ['$7$', '−7'],
+            ['$-11$', '11'],
+            ['$0$', '0'],
+            ['$-4$', '4']
+          ], 'Ôn nhanh số đối.'),
+          mt('q20', 'TH', 'Nối đúng tình huống thực tế với số nguyên biểu thị:', [
+            ['Cao hơn mực nước biển $5\\ \\text{m}$', '+5'],
+            ['Dưới mực nước biển $3\\ \\text{m}$', '−3'],
+            ['Lỗ $20$ nghìn đồng', '−20'],
+            ['Lãi $50$ nghìn đồng', '+50']
+          ], 'Ý nghĩa thực tiễn của số nguyên âm.')
+        ]
+      },
+      {
+        id: 'b14', ch: 'c3', kind: 'lesson', num: 'B14',
+        title: 'Bài 14: Phép cộng và phép trừ số nguyên',
+        desc: 'Cộng hai số cùng dấu/khác dấu, tính chất giao hoán/kết hợp & phép trừ số nguyên (20 câu).',
+        theory: [
+          { t: 'Quy tắc cộng & trừ số nguyên', b: '• <b>Cộng hai số nguyên âm:</b> cộng hai phần số tự nhiên rồi đặt dấu <b>$(-)$</b> trước kết quả.<br/>• <b>Cộng hai số khác dấu:</b> lấy phần số tự nhiên lớn <b>trừ</b> phần số tự nhiên nhỏ, giữ dấu của số có phần tự nhiên lớn hơn.<br/>• <b>Phép trừ:</b> <b>$a - b = a + (-b)$</b>.', tip: 'Tổng của hai số đối nhau luôn bằng $0$: $a + (-a) = 0$!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính $(-8) + (-5)$; $(-9) + 4$ và $(-3) - (-7)$.<br/><i>Giải:</i><br/>• $(-8) + (-5) = -(8 + 5) = -13$.<br/>• $(-9) + 4 = -(9 - 4) = -5$.<br/>• $(-3) - (-7) = (-3) + 7 = 4$.', tip: 'Gặp phép trừ số nguyên, luôn <b>đổi thành cộng với số đối</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Kết quả của phép tính $(-5) + (-4)$ là:', ['$-9$', '$9$', '$-1$', '$1$'], 'A', 'Cộng 2 số âm: $-(5 + 4)$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Kết quả của phép tính $(-7) + 3$ là:', ['$-4$', '$4$', '$-10$', '$10$'], 'A', 'Lấy $7 - 3 = 4$, giữ dấu của $-7$.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Kết quả của phép tính $8 + (-5)$ là:', ['$3$', '$-3$', '$13$', '$-13$'], 'A', 'Lấy $8 - 5 = 3$, giữ dấu của $8$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Kết quả của phép tính $(-12) + 12$ là:', ['$0$', '$24$', '$-24$', '$1$'], 'A', 'Tổng hai số đối nhau.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Quy tắc trừ hai số nguyên $a - b$ bằng:', ['$a + (-b)$', '$a + b$', '$b - a$', '$-a - b$'], 'A', 'Cộng với số đối của số trừ.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Kết quả của phép tính $5 - 9$ là:', ['$-4$', '$4$', '$-14$', '$14$'], 'A', '$5 + (-9) = -4$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Kết quả của phép tính $(-3) - (-7)$ là:', ['$4$', '$-10$', '$-4$', '$10$'], 'A', '$(-3) + 7 = 4$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Kết quả của phép tính $(-10) - 6$ là:', ['$-16$', '$-4$', '$4$', '$16$'], 'A', '$(-10) + (-6) = -16$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Tổng $(-25) + 17 + 25$ bằng:', ['$17$', '$-17$', '$67$', '$0$'], 'A', 'Nhóm $(-25 + 25) + 17$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Tìm $x$ biết $x + 5 = -2$:', ['$x = -7$', '$x = 3$', '$x = -3$', '$x = 7$'], 'A', '$x = -2 - 5$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $(-6) + (-8)$.', -14, 'Nhập số', '$-(6 + 8)$.', '$-14$.'),
+          sh('q12', 'NB', 'Tính $(-15) + 20$.', 5, 'Nhập số', '$20 - 15$.', '$5$.'),
+          sh('q13', 'NB', 'Tính $3 - 11$.', -8, 'Nhập số', '$3 + (-11)$.', '$-8$.'),
+          sh('q14', 'TH', 'Tính $(-4) - (-9)$.', 5, 'Nhập số', '$(-4) + 9$.', '$5$.'),
+          sh('q15', 'TH', 'Tính tổng các số nguyên $x$ thỏa mãn $-4 &lt; x &lt; 4$.', 0, 'Nhập số', 'Ghép từng cặp số đối nhau.', '$0$.'),
+          sh('q16', 'VD', 'Tìm $x$ biết $x - (-3) = -5$.', -8, 'Nhập số', '$x + 3 = -5 \\Rightarrow x = -8$.', '$-8$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai:', [
+            ['$(-3) + (-4) = -7$.', true, 'Đúng.'],
+            ['$(-5) + 5 = 0$.', true, 'Đúng.'],
+            ['$(-2) + 6 = -4$.', false, 'Sai! Phải là $+4$.'],
+            ['$a - b = a + (-b)$.', true, 'Đúng.']
+          ], 'Kiểm tra dấu của số lớn hơn.'),
+          tf('q18', 'TH', 'Xét các phép trừ số nguyên:', [
+            ['$4 - 7 = -3$.', true, 'Đúng.'],
+            ['$(-5) - 2 = -7$.', true, 'Đúng.'],
+            ['$(-4) - (-4) = 0$.', true, 'Đúng.'],
+            ['$(-3) - (-5) = -8$.', false, 'Sai! Phải là $(-3) + 5 = 2$.']
+          ], 'Đổi phép trừ thành cộng số đối.'),
+          mt('q19', 'NB', 'Nối đúng phép cộng với kết quả:', [
+            ['$(-4) + (-6)$', '−10'],
+            ['$(-4) + 6$', '2'],
+            ['$4 + (-6)$', '−2'],
+            ['$4 + (-4)$', '0']
+          ], '4 trường hợp dấu kinh điển.'),
+          mt('q20', 'TH', 'Nối đúng phép trừ với kết quả:', [
+            ['$2 - 7$', '−5'],
+            ['$(-2) - 7$', '−9'],
+            ['$(-2) - (-7)$', '5'],
+            ['$2 - (-7)$', '9']
+          ], 'Luyện phản xạ nhanh Bài 14.')
+        ]
+      },
+      {
+        id: 'b15', ch: 'c3', kind: 'lesson', num: 'B15',
+        title: 'Bài 15: Quy tắc dấu ngoặc',
+        desc: 'Bỏ dấu ngoặc có dấu (+) hoặc (−) phía trước và tính nhanh tổng đại số (20 câu).',
+        theory: [
+          { t: 'Quy tắc bỏ dấu ngoặc chuẩn SGK', b: '• Trước ngoặc là dấu <b>$(+)$</b>: <b>giữ nguyên dấu</b> các số hạng trong ngoặc.<br/>  $+(a - b + c) = a - b + c$.<br/>• Trước ngoặc là dấu <b>$(-)$</b>: <b>đổi dấu tất cả</b> các số hạng trong ngoặc ($+ \\to -$ và $- \\to +$).<br/>  $-(a - b + c) = -a + b - c$.', tip: 'Rất hay sai ở số hạng thứ 2 trở đi — nhớ đổi dấu <b>tất cả</b> các số hạng trong ngoặc!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính nhanh $(45 - 17) - (45 - 27)$.<br/><i>Giải:</i> Bỏ dấu ngoặc: $45 - 17 - 45 + 27 = (45 - 45) + (27 - 17) = 0 + 10 = 10$.', tip: 'Nhóm hai số đối nhau để triệt tiêu nhanh về $0$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Bỏ dấu ngoặc biểu thức $-(a + b)$ ta được:', ['$-a - b$', '$-a + b$', '$a - b$', '$a + b$'], 'A', 'Đổi dấu cả $a$ và $b$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Bỏ dấu ngoặc biểu thức $-(a - b)$ ta được:', ['$-a + b$', '$-a - b$', '$a - b$', '$a + b$'], 'A', 'Đổi dấu $a \\to -a$ và $-b \\to +b$.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Bỏ dấu ngoặc biểu thức $+(x - y + z)$ ta được:', ['$x - y + z$', '$-x + y - z$', '$x + y + z$', '$-x - y - z$'], 'A', 'Dấu $+$ trước ngoặc giữ nguyên dấu.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Bỏ dấu ngoặc biểu thức $-(-x + y)$ ta được:', ['$x - y$', '$-x - y$', '$-x + y$', '$x + y$'], 'A', 'Đổi dấu cả $-x$ và $+y$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Bỏ dấu ngoặc biểu thức $a - (b - c)$ ta được:', ['$a - b + c$', '$a - b - c$', '$a + b - c$', '$a + b + c$'], 'A', 'Dấu $-$ trước ngoặc đổi dấu $b$ và $-c$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'TH', 'Giá trị của biểu thức $15 - (15 - 7)$ là:', ['$7$', '$-7$', '$37$', '$23$'], 'A', 'Bỏ ngoặc: $15 - 15 + 7$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Giá trị của biểu thức $(28 + 15) - (28 - 5)$ là:', ['$20$', '$10$', '$36$', '$48$'], 'A', '$28 + 15 - 28 + 5 = 20$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Thu gọn biểu thức $(x + 5) - (x - 3)$ ta được:', ['$8$', '$2$', '$2x + 8$', '$2x + 2$'], 'A', '$x + 5 - x + 3 = 8$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Thu gọn biểu thức $-(a - 4) + (a - 1)$ ta được:', ['$3$', '$-5$', '$2a + 3$', '$-3$'], 'A', '$-a + 4 + a - 1 = 3$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Tính nhanh $123 - (23 + 50)$:', ['$50$', '$150$', '$100$', '$96$'], 'A', '$123 - 23 - 50 = 100 - 50$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $20 - (20 - 6)$.', 6, 'Nhập số', '$20 - 20 + 6$.', '$6$.'),
+          sh('q12', 'NB', 'Tính $14 + (6 - 10)$.', 10, 'Nhập số', '$14 + 6 - 10$.', '$10$.'),
+          sh('q13', 'TH', 'Tính $35 - (35 + 12)$.', -12, 'Nhập số', '$35 - 35 - 12$.', '$-12$.'),
+          sh('q14', 'TH', 'Tính nhanh $(48 - 17) - (48 - 27)$.', 10, 'Nhập số', '$48 - 17 - 48 + 27$.', '$10$.'),
+          sh('q15', 'TH', 'Tính giá trị $A = -(5 - 8) + (5 - 2)$.', 6, 'Nhập số', '$-5 + 8 + 5 - 2$.', '$6$.'),
+          sh('q16', 'VD', 'Tính nhanh $100 - (50 - 25) - 25$.', 50, 'Nhập số', '$100 - 50 + 25 - 25$.', '$50$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai khi bỏ ngoặc:', [
+            ['$+(a - b) = a - b$.', true, 'Đúng.'],
+            ['$-(a + b) = -a - b$.', true, 'Đúng.'],
+            ['$-(a - b) = -a - b$.', false, 'Sai! Phải là $-a + b$.'],
+            ['$-(-a - b) = a + b$.', true, 'Đúng.']
+          ], 'Kiểm tra dấu của tất cả các số hạng.'),
+          tf('q18', 'TH', 'Xét giá trị các biểu thức sau:', [
+            ['$10 - (10 - 3) = 3$.', true, 'Đúng.'],
+            ['$10 - (10 + 3) = -3$.', true, 'Đúng.'],
+            ['$(5 - 9) + 9 = 5$.', true, 'Đúng.'],
+            ['$8 - (2 + 3) = 9$.', false, 'Sai! $8 - 2 - 3 = 3$.']
+          ], 'Bỏ ngoặc cẩn thận rồi nhóm số đẹp.'),
+          mt('q19', 'NB', 'Nối đúng biểu thức với dạng đã bỏ ngoặc:', [
+            ['$+(a - b)$', 'a − b'],
+            ['$-(a + b)$', '−a − b'],
+            ['$-(a - b)$', '−a + b'],
+            ['$-(-a - b)$', 'a + b']
+          ], '4 quy tắc bỏ ngoặc cốt lõi.'),
+          mt('q20', 'TH', 'Nối đúng biểu thức với kết quả:', [
+            ['$12 - (12 - 5)$', '5'],
+            ['$12 - (12 + 5)$', '−5'],
+            ['$(10 - 3) - (10 - 8)$', '5'],
+            ['$-(4 - 10)$', '6']
+          ], 'Luyện tính nhanh Bài 15.')
+        ]
+      },
+      {
+        id: 'b16', ch: 'c3', kind: 'lesson', num: 'B16',
+        title: 'Bài 16: Phép nhân số nguyên',
+        desc: 'Nhân hai số cùng dấu/khác dấu, tính chất phân phối & lũy thừa cơ số âm (20 câu).',
+        theory: [
+          { t: 'Quy tắc nhân số nguyên', b: '• <b>Cùng dấu:</b> $(+)\\cdot(+) = (+)$ và <b>$(-)\\cdot(-) = (+)$</b>.<br/>• <b>Khác dấu:</b> $(+)\\cdot(-) = (-)$ và $(-)\cdot(+) = (-)$.<br/>• <b>Nhân với $0$:</b> $a\\cdot 0 = 0$. &nbsp;• <b>Phân phối:</b> $a(b + c) = ab + ac$.', tip: 'Số âm mũ <b>chẵn</b> ra dương ($(-2)^2 = 4$); số âm mũ <b>lẻ</b> ra âm ($(-2)^3 = -8$)!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính $(-4)\\cdot 6$; $(-5)\\cdot(-7)$ và $(-2)^3$.<br/><i>Giải:</i><br/>• $(-4)\\cdot 6 = -24$ (khác dấu ra âm).<br/>• $(-5)\\cdot(-7) = 35$ (cùng dấu ra dương).<br/>• $(-2)^3 = (-2)\\cdot(-2)\\cdot(-2) = -8$.', tip: 'Đếm số thừa số âm: <b>chẵn ra dương, lẻ ra âm</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Tích của hai số nguyên âm luôn là:', ['Số nguyên dương', 'Số nguyên âm', 'Số $0$', 'Số âm hoặc $0$'], 'A', 'Cùng dấu ra dương.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Tích của hai số nguyên khác dấu luôn là:', ['Số nguyên âm', 'Số nguyên dương', 'Số $0$', 'Số dương hoặc $0$'], 'A', 'Khác dấu ra âm.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Kết quả của phép tính $(-4) \\cdot 6$ là:', ['$-24$', '$24$', '$-10$', '$10$'], 'A', 'Khác dấu: $-(4\\cdot 6)$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Kết quả của phép tính $(-5) \\cdot (-7)$ là:', ['$35$', '$-35$', '$12$', '$-12$'], 'A', 'Cùng dấu âm ra dương.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Kết quả của phép tính $(-125) \\cdot 0$ là:', ['$0$', '$-125$', '$125$', '$-1$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Giá trị của $(-2)^2$ là:', ['$4$', '$-4$', '$2$', '$-2$'], 'A', '$(-2)\\cdot(-2) = 4$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Giá trị của $(-2)^3$ là:', ['$-8$', '$8$', '$-6$', '$6$'], 'A', '$(-2)\\cdot(-2)\\cdot(-2) = -8$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Tích $(-2) \\cdot (-3) \\cdot (-4)$ có kết quả là:', ['$-24$', '$24$', '$-9$', '$9$'], 'A', 'Có $3$ (lẻ) thừa số âm nên kết quả âm.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Tính nhanh $(-25) \\cdot 7 \\cdot (-4)$ ta được:', ['$700$', '$-700$', '$100$', '$-100$'], 'A', '$(-25)\\cdot(-4) = 100$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Tìm $x$ biết $3 \\cdot x = -15$:', ['$x = -5$', '$x = 5$', '$x = -12$', '$x = -45$'], 'A', '$x = (-15) : 3$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $(-3) \\cdot (-8)$.', 24, 'Nhập số', 'Cùng dấu ra dương.', '$24$.'),
+          sh('q12', 'NB', 'Tính $7 \\cdot (-5)$.', -35, 'Nhập số', 'Khác dấu ra âm.', '$-35$.'),
+          sh('q13', 'NB', 'Tính $(-1)^4$.', 1, 'Nhập số', 'Số âm mũ chẵn ra dương.', '$1$.'),
+          sh('q14', 'TH', 'Tính $(-1)^5$.', -1, 'Nhập số', 'Số âm mũ lẻ ra âm.', '$-1$.'),
+          sh('q15', 'TH', 'Tính nhanh $(-12) \\cdot 35 + (-12) \\cdot 65$.', -1200, 'Nhập số', 'Đặt $(-12)$ làm thừa số chung: $(-12)\\cdot 100$.', '$-1200$.'),
+          sh('q16', 'VD', 'Tìm $x \\in \\mathbb{Z}$ biết $(-4) \\cdot x = 20$.', -5, 'Nhập số', '$x = 20 : (-4)$.', '$-5$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai về quy tắc dấu phép nhân:', [
+            ['$(+) \\cdot (+) = (+)$.', true, 'Đúng.'],
+            ['$(-) \\cdot (-) = (+)$.', true, 'Đúng.'],
+            ['$(-) \\cdot (+) = (-)$.', true, 'Đúng.'],
+            ['$(-) \\cdot (-) = (-)$.', false, 'Sai! Phải là $(+)$.']
+          ], 'Nhớ chắc 4 quy tắc dấu.'),
+          tf('q18', 'TH', 'Xét dấu của lũy thừa cơ số âm:', [
+            ['$(-3)^2 = 9$.', true, 'Đúng.'],
+            ['$(-3)^3 = -27$.', true, 'Đúng.'],
+            ['$(-1)^{10} = 1$.', true, 'Đúng.'],
+            ['$(-2)^4 = -16$.', false, 'Sai! Mũ $4$ chẵn nên bằng $+16$.']
+          ], 'Mũ chẵn ra dương, mũ lẻ ra âm.'),
+          mt('q19', 'NB', 'Nối đúng phép nhân với kết quả:', [
+            ['$(-2) \\cdot (-5)$', '10'],
+            ['$(-2) \\cdot 5$', '−10'],
+            ['$2 \\cdot (-5)$', '−10'],
+            ['$(-5) \\cdot 0$', '0']
+          ], 'Luyện phản xạ dấu phép nhân.'),
+          mt('q20', 'TH', 'Nối đúng lũy thừa với giá trị:', [
+            ['$(-2)^2$', '4'],
+            ['$(-2)^3$', '−8'],
+            ['$(-1)^2$', '1'],
+            ['$(-1)^3$', '−1']
+          ], 'Ôn nhanh Bài 16.')
+        ]
+      },
+      {
+        id: 'b17', ch: 'c3', kind: 'lesson', num: 'B17',
+        title: 'Bài 17: Phép chia hết. Ước và bội của một số nguyên',
+        desc: 'Quy tắc dấu phép chia hết, tìm ước và bội nguyên (cả âm và dương) (20 câu).',
+        theory: [
+          { t: 'Phép chia hết, Ước & Bội nguyên', b: '• Nếu $a = b\\cdot q$ ($b \\ne 0,\\ a, b, q \\in \\mathbb{Z}$) thì $a \\vdots b$; $a$ là <b>bội</b> của $b$, $b$ là <b>ước</b> của $a$.<br/>• <b>Quy tắc dấu khi chia:</b> giống hệt phép nhân (cùng dấu ra <b>$(+)$</b>, khác dấu ra <b>$(-)$</b>).<br/>• Nếu $d$ là ước của $a$ thì <b>$-d$</b> cũng là ước của $a$.', tip: 'Đừng quên các <b>ước âm</b> khi đề hỏi “tất cả các ước nguyên” (ví dụ $\\text{Ư}(4) = \\{\\pm 1; \\pm 2; \\pm 4\\}$)!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tìm tất cả các ước nguyên của $6$.<br/><i>Giải:</i> Các ước tự nhiên của $6$ là $1; 2; 3; 6$. Do đó các ước nguyên của $6$ là $\\{\\pm 1; \\pm 2; \\pm 3; \\pm 6\\}$.', tip: 'Tổng tất cả các ước nguyên của một số luôn bằng $0$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Thương của phép chia $(-24) : 6$ là:', ['$-4$', '$4$', '$-18$', '$18$'], 'A', 'Khác dấu ra âm.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Thương của phép chia $(-30) : (-5)$ là:', ['$6$', '$-6$', '$25$', '$-25$'], 'A', 'Cùng dấu âm ra dương.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Thương của phép chia $18 : (-3)$ là:', ['$-6$', '$6$', '$15$', '$-15$'], 'A', 'Khác dấu ra âm.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Trong các số sau, số nào là <b>ước nguyên</b> của $6$?', ['$-3$', '$4$', '$5$', '$0$'], 'A', '$6 : (-3) = -2$ (chia hết).', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Trong các số sau, số nào là <b>bội nguyên</b> của $-5$?', ['$-15$', '$12$', '$-8$', '$7$'], 'A', '$-15 = (-5) \\cdot 3$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Tập hợp tất cả các ước nguyên của $3$ là:', ['$\\{\\pm 1; \\pm 3\\}$', '$\\{1; 3\\}$', '$\\{-1; -3\\}$', '$\\{0; \\pm 1; \\pm 3\\}$'], 'A', 'Gồm cả ước dương và ước âm.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Số $0$ chia cho mọi số nguyên khác $0$ đều bằng:', ['$0$', '$1$', '$-1$', 'Không xác định'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Nếu $a$ chia hết cho $b$ ($b \\ne 0$) thì $a$ cũng chia hết cho:', ['$-b$', '$b + 1$', '$b - 1$', '$0$'], 'A', 'Tính chất ước đối nhau.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Tìm $x \\in \\mathbb{Z}$ biết $x \\cdot (-3) = 12$:', ['$x = -4$', '$x = 4$', '$x = -9$', '$x = 9$'], 'A', '$x = 12 : (-3)$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Số $-20$ chia hết cho số nào sau đây?', ['$-4$', '$3$', '$-6$', '$7$'], 'A', '$(-20) : (-4) = 5$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $(-40) : 8$.', -5, 'Nhập số', 'Khác dấu ra âm.', '$-5$.'),
+          sh('q12', 'NB', 'Tính $(-45) : (-9)$.', 5, 'Nhập số', 'Cùng dấu ra dương.', '$5$.'),
+          sh('q13', 'NB', 'Số $2$ có tất cả bao nhiêu ước nguyên (cả âm và dương)?', 4, 'Nhập số', 'Liệt kê: $-2; -1; 1; 2$.', '<b>4</b> ước.'),
+          sh('q14', 'TH', 'Số $4$ có tất cả bao nhiêu ước nguyên (cả âm và dương)?', 6, 'Nhập số', 'Gồm $\\pm 1; \\pm 2; \\pm 4$.', '<b>6</b> ước.'),
+          sh('q15', 'TH', 'Tìm tổng tất cả các ước nguyên của $5$.', 0, 'Nhập số', 'Các cặp ước đối nhau cộng lại bằng $0$.', '$0$.'),
+          sh('q16', 'VD', 'Tìm số nguyên $x$ biết $(-36) : x = 9$.', -4, 'Nhập số', '$x = (-36) : 9$.', '$-4$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai:', [
+            ['$(-16) : 4 = -4$.', true, 'Đúng.'],
+            ['$(-16) : (-4) = 4$.', true, 'Đúng.'],
+            ['$16 : (-4) = 4$.', false, 'Sai! Phải là $-4$.'],
+            ['$0 : (-7) = 0$.', true, 'Đúng.']
+          ], 'Chú ý quy tắc dấu khi chia.'),
+          tf('q18', 'TH', 'Xét các ước và bội nguyên:', [
+            ['$-2$ là ước của $6$.', true, 'Đúng.'],
+            ['$-10$ là bội của $5$.', true, 'Đúng.'],
+            ['$0$ là ước của $5$.', false, 'Sai! Không thể chia cho $0$.'],
+            ['Tổng các ước nguyên của $a$ luôn bằng $0$.', true, 'Vì ước luôn đi theo cặp đối nhau.']
+          ], 'Tổng kết kiến thức lõi Bài 17.'),
+          mt('q19', 'NB', 'Nối đúng phép chia với kết quả:', [
+            ['$(-20) : 4$', '−5'],
+            ['$(-20) : (-4)$', '5'],
+            ['$20 : (-4)$', '−5'],
+            ['$0 : (-4)$', '0']
+          ], '4 trường hợp dấu phép chia.'),
+          mt('q20', 'TH', 'Nối đúng mỗi số với tập ước nguyên của nó:', [
+            ['$1$', '{−1; 1}'],
+            ['$2$', '{−2; −1; 1; 2}'],
+            ['$3$', '{−3; −1; 1; 3}'],
+            ['$5$', '{−5; −1; 1; 5}']
+          ], 'Hoàn tất trọn bộ Chương III Toán 6!')
+        ]
+      },
+      {
+        id: 'tx3', ch: 'c3', kind: 'exam', num: 'Đề TX3', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương III (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          sh('q1', 'NB', 'Tính $(-12) + 5$.', -7, 'Nhập số', '', '$-7$.', 'b14'),
+          sh('q2', 'NB', 'Tính $(-6) \\cdot (-4)$.', 24, 'Nhập số', '', '$24$.', 'b16'),
+          sh('q3', 'TH', 'Tính $(-30) : 5$.', -6, 'Nhập số', '', '$-6$.', 'b17'),
+          sh('q4', 'TH', 'Tìm $x \\in \\mathbb{Z}$ biết $x - 4 = -9$.', -5, 'Nhập số', '', '$x = -9 + 4 = -5$.', 'b14'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['Số đối của $0$ là $0$.', true, 'Đúng.'],
+            ['$-7 &lt; -2$.', true, 'Đúng.'],
+            ['$(-2)^3 = 8$.', false, 'Sai! $(-2)^3 = -8$.'],
+            ['$a - b = a + (-b)$.', true, 'Đúng.']
+          ], '', 'b13')
+        ]
+      },
+      {
+        id: 'b09', ch: 'c2', kind: 'lesson', num: 'B9',
+        title: 'Bài 9: Dấu hiệu chia hết',
+        desc: 'Dấu hiệu chia hết cho 2, 5, 3 và 9 và bài toán tìm chữ số (20 câu).',
+        theory: [
+          { t: '4 dấu hiệu chia hết cần thuộc lòng', b: '• <b>Chia hết cho $2$:</b> tận cùng là chữ số chẵn ($0, 2, 4, 6, 8$).<br/>• <b>Chia hết cho $5$:</b> tận cùng là $0$ hoặc $5$.<br/>• <b>Chia hết cho $3$ (hoặc $9$):</b> <b>tổng các chữ số</b> chia hết cho $3$ (hoặc $9$).', tip: 'Mọi số chia hết cho $9$ thì <b>chắc chắn chia hết cho $3$</b>, nhưng điều ngược lại chưa chắc đúng (ví dụ $6 \\vdots 3$ nhưng $6 \\not\\vdots 9$)!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tìm chữ số $x$ để $\\overline{1x5}$ chia hết cho $9$.<br/><i>Giải:</i> Tổng các chữ số là $1 + x + 5 = 6 + x$. Để chia hết cho $9$ thì $6 + x = 9 \\Rightarrow x = 3$.', tip: 'Muốn chia hết cho cả $2$ và $5$, chữ số tận cùng bắt buộc là $0$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Số nào sau đây chia hết cho $2$?', ['$134$', '$135$', '$137$', '$139$'], 'A', 'Chữ số tận cùng là số chẵn.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Số nào sau đây chia hết cho $5$?', ['$245$', '$242$', '$244$', '$248$'], 'A', 'Tận cùng là $0$ hoặc $5$.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Số nào sau đây chia hết cho cả $2$ và $5$?', ['$350$', '$355$', '$352$', '$354$'], 'A', 'Tận cùng phải là $0$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Số nào sau đây chia hết cho $3$?', ['$123$', '$124$', '$125$', '$127$'], 'A', '$1 + 2 + 3 = 6 \\vdots 3$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Số nào sau đây chia hết cho $9$?', ['$189$', '$183$', '$186$', '$182$'], 'A', '$1 + 8 + 9 = 18 \\vdots 9$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Số nào chia hết cho $3$ nhưng <b>không</b> chia hết cho $9$?', ['$12$', '$18$', '$27$', '$36$'], 'A', '$1 + 2 = 3$ chia hết cho $3$, không chia hết cho $9$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Chữ số thích hợp điền vào dấu $*$ để $\\overline{1*5}$ chia hết cho $9$ là:', ['$3$', '$2$', '$4$', '$1$'], 'A', '$1 + * + 5 = 6 + * \\vdots 9$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Trong các số $15; 20; 24; 30$, có bao nhiêu số chia hết cho cả $2, 3$ và $5$?', ['$1$', '$2$', '$3$', '$4$'], 'A', 'Chỉ có số $30$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Số nào sau đây <b>không</b> chia hết cho $2$ và cũng <b>không</b> chia hết cho $5$?', ['$123$', '$120$', '$125$', '$124$'], 'A', 'Tận cùng là $3$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Tổng $10^2 + 8$ chia hết cho số nào sau đây?', ['$9$', '$5$', '$10$', '$7$'], 'A', '$100 + 8 = 108$, có tổng chữ số $1+0+8=9$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tìm chữ số tận cùng $x$ để $\\overline{45x}$ chia hết cho cả $2$ và $5$.', 0, 'Nhập số', 'Tận cùng là $0$.', '$0$.'),
+          sh('q12', 'NB', 'Tìm chữ số $x$ nhỏ nhất để $\\overline{2x}$ chia hết cho $3$.', 1, 'Nhập số', '$2 + 1 = 3 \\vdots 3$.', '$x = 1$.'),
+          sh('q13', 'NB', 'Tìm chữ số $x$ để $\\overline{4x}$ chia hết cho $9$.', 5, 'Nhập số', '$4 + 5 = 9 \\vdots 9$.', '$x = 5$.'),
+          sh('q14', 'TH', 'Có bao nhiêu số tự nhiên chẵn có 1 chữ số?', 5, 'Nhập số', 'Liệt kê: $0; 2; 4; 6; 8$.', '<b>5</b> số.'),
+          sh('q15', 'TH', 'Tìm chữ số $x$ để $\\overline{1x2}$ chia hết cho $9$.', 6, 'Nhập số', '$1 + x + 2 = 3 + x \\vdots 9$.', '$x = 6$.'),
+          sh('q16', 'VD', 'Có bao nhiêu chữ số $x$ để $\\overline{3x}$ chia hết cho $3$?', 4, 'Nhập số', '$x \\in \\{0; 3; 6; 9\\}$.', '<b>4</b> chữ số.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai:', [
+            ['Số tận cùng là $0$ chia hết cho cả $2$ và $5$.', true, 'Đúng.'],
+            ['Số $21$ chia hết cho $3$.', true, 'Đúng.'],
+            ['Số $21$ chia hết cho $9$.', false, 'Sai! $2 + 1 = 3 \\not\\vdots 9$.'],
+            ['Mọi số chia hết cho $9$ đều chia hết cho $3$.', true, 'Đúng.']
+          ], 'Phân biệt chia hết cho $3$ và cho $9$.'),
+          tf('q18', 'TH', 'Xét số $360$:', [
+            ['Chia hết cho $2$.', true, 'Đúng.'],
+            ['Chia hết cho $5$.', true, 'Đúng.'],
+            ['Chia hết cho $3$.', true, 'Đúng.'],
+            ['Chia hết cho $9$.', true, '$3 + 6 + 0 = 9$.']
+          ], 'Số $360$ chia hết cho cả $2, 3, 5, 9$.'),
+          mt('q19', 'NB', 'Nối đúng dấu hiệu chia hết:', [
+            ['Chia hết cho $2$', 'Tận cùng 0,2,4,6,8'],
+            ['Chia hết cho $5$', 'Tận cùng 0 hoặc 5'],
+            ['Chia hết cho $3$', 'Tổng chữ số ⋮ 3'],
+            ['Chia hết cho $9$', 'Tổng chữ số ⋮ 9']
+          ], '4 dấu hiệu chia hết trọng tâm.'),
+          mt('q20', 'TH', 'Nối đúng số với tính chất chia hết:', [
+            ['$14$', 'Chỉ ⋮ 2'],
+            ['$25$', 'Chỉ ⋮ 5'],
+            ['$15$', '⋮ 3 và ⋮ 5'],
+            ['$18$', '⋮ 2, ⋮ 3 và ⋮ 9']
+          ], 'Nhận diện nhanh.')
+        ]
+      },
+      {
+        id: 'b10', ch: 'c2', kind: 'lesson', num: 'B10',
+        title: 'Bài 10: Số nguyên tố',
+        desc: 'Số nguyên tố, hợp số và phân tích một số ra thừa số nguyên tố (20 câu).',
+        theory: [
+          { t: 'Số nguyên tố & Phân tích thừa số nguyên tố', b: '• <b>Số nguyên tố:</b> số tự nhiên lớn hơn $1$, chỉ có đúng 2 ước là $1$ và chính nó ($2, 3, 5, 7, 11, 13, 17, 19, 23, \\dots$).<br/>• <b>Hợp số:</b> số tự nhiên lớn hơn $1$, có nhiều hơn 2 ước.<br/>• <b>Lưu ý:</b> Số $0$ và $1$ không là số nguyên tố, không là hợp số.', tip: 'Khi phân tích ra thừa số nguyên tố, nhớ chỉ chia lần lượt cho <b>$2, 3, 5, 7, 11\\dots$</b>!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Phân tích số $36$ ra thừa số nguyên tố.<br/><i>Giải:</i> $36 = 2 \\cdot 18 = 2 \\cdot 2 \\cdot 9 = 2 \\cdot 2 \\cdot 3 \\cdot 3 = 2^2 \\cdot 3^2$.', tip: 'Luôn kiểm tra xem tất cả các cơ số cuối cùng đã là số nguyên tố chưa!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Số nào sau đây là <b>số nguyên tố</b>?', ['$7$', '$4$', '$9$', '$1$'], 'A', '$7$ chỉ có ước là $1$ và $7$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Số nào sau đây là <b>hợp số</b>?', ['$15$', '$11$', '$13$', '$17$'], 'A', '$15 = 3 \\cdot 5$.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Số nguyên tố nhỏ nhất là:', ['$2$', '$1$', '$0$', '$3$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Số nguyên tố chẵn duy nhất là:', ['$2$', '$4$', '$6$', '$0$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Khẳng định nào sau đây đúng về số $1$?', ['Không là số nguyên tố, không là hợp số', 'Là số nguyên tố', 'Là hợp số', 'Có 2 ước'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Phân tích số $12$ ra thừa số nguyên tố ta được:', ['$2^2 \\cdot 3$', '$4 \\cdot 3$', '$2 \\cdot 6$', '$12 \\cdot 1$'], 'A', 'Tất cả thừa số phải là số nguyên tố.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Phân tích số $18$ ra thừa số nguyên tố ta được:', ['$2 \\cdot 3^2$', '$2^2 \\cdot 3$', '$3 \\cdot 6$', '$2 \\cdot 9$'], 'A', '$18 = 2 \\cdot 9 = 2 \\cdot 3^2$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Phân tích số $30$ ra thừa số nguyên tố ta được:', ['$2 \\cdot 3 \\cdot 5$', '$5 \\cdot 6$', '$2 \\cdot 15$', '$3 \\cdot 10$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Trong các số $2; 9; 11; 15; 19$, có bao nhiêu số nguyên tố?', ['$3$', '$2$', '$4$', '$5$'], 'A', 'Gồm $2; 11; 19$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Số $20$ phân tích ra thừa số nguyên tố là:', ['$2^2 \\cdot 5$', '$4 \\cdot 5$', '$2 \\cdot 10$', '$2 \\cdot 5^2$'], 'A', '', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Có bao nhiêu số nguyên tố nhỏ hơn $10$?', 4, 'Nhập số', 'Liệt kê: $2; 3; 5; 7$.', '<b>4</b> số.'),
+          sh('q12', 'NB', 'Tìm số nguyên tố lớn nhất nhỏ hơn $20$.', 19, 'Nhập số', 'Số $19$ chỉ chia hết cho $1$ và $19$.', '$19$.'),
+          sh('q13', 'NB', 'Tổng của 2 số nguyên tố nhỏ nhất là bao nhiêu?', 5, 'Nhập số', '$2 + 3$.', '$5$.'),
+          sh('q14', 'TH', 'Tìm số nguyên tố $x$ nằm giữa $10$ và $12$.', 11, 'Nhập số', '', '$11$.'),
+          sh('q15', 'TH', 'Số $2^3 \\cdot 3$ bằng số tự nhiên nào?', 24, 'Nhập số', '$8 \\cdot 3$.', '$24$.'),
+          sh('q16', 'VD', 'Phân tích $24 = 2^a \\cdot 3$. Tìm $a$.', 3, 'Nhập số', '$24 = 8 \\cdot 3 = 2^3 \\cdot 3$.', '$a = 3$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai:', [
+            ['Số $2$ là số nguyên tố.', true, 'Đúng.'],
+            ['Số $9$ là số nguyên tố.', false, 'Sai! $9 = 3 \\cdot 3$ là hợp số.'],
+            ['Số $1$ là số nguyên tố.', false, 'Sai!'],
+            ['Số $13$ là số nguyên tố.', true, 'Đúng.']
+          ], 'Nhớ $9$ là hợp số.'),
+          tf('q18', 'TH', 'Xét cách phân tích ra thừa số nguyên tố:', [
+            ['$12 = 2^2 \\cdot 3$.', true, 'Đúng.'],
+            ['$15 = 3 \\cdot 5$.', true, 'Đúng.'],
+            ['$20 = 4 \\cdot 5$.', false, 'Sai! $4$ chưa là số nguyên tố.'],
+            ['$30 = 2 \\cdot 3 \\cdot 5$.', true, 'Đúng.']
+          ], 'Chỉ được dùng các số nguyên tố.'),
+          mt('q19', 'NB', 'Nối đúng mỗi số với dạng phân tích TSNT:', [
+            ['$6$', '2 · 3'],
+            ['$8$', '2³'],
+            ['$12$', '2² · 3'],
+            ['$20$', '2² · 5']
+          ], 'Ôn nhanh phân tích TSNT.'),
+          mt('q20', 'NB', 'Nối đúng số với phân loại của nó:', [
+            ['$0$ và $1$', 'Không NT, không hợp số'],
+            ['$2$', 'Số nguyên tố chẵn duy nhất'],
+            ['$7$', 'Số nguyên tố lẻ'],
+            ['$9$', 'Hợp số']
+          ], 'Tổng kết Bài 10.')
+        ]
+      },
+      {
+        id: 'b11', ch: 'c2', kind: 'lesson', num: 'B11',
+        title: 'Bài 11: Ước chung. Ước chung lớn nhất',
+        desc: 'Tìm ƯC, ƯCLN, hai số nguyên tố cùng nhau & rút gọn phân số tối giản (20 câu).',
+        theory: [
+          { t: 'Quy tắc tìm ƯCLN & Ứng dụng', b: '1. Phân tích mỗi số ra thừa số nguyên tố.<br/>2. Chọn các thừa số nguyên tố <b>CHUNG</b>.<br/>3. Lập tích các thừa số đã chọn, mỗi thừa số lấy với <b>số mũ NHỎ NHẤT</b>.<br/>• Hai số $a, b$ <b>nguyên tố cùng nhau</b> khi <b>$\\text{ƯCLN}(a, b) = 1$</b>.', tip: 'Phân số $\\dfrac{a}{b}$ tối giản khi $\\text{ƯCLN}(a, b) = 1$!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tìm $\\text{ƯCLN}(12, 18)$ và rút gọn $\\dfrac{12}{18}$.<br/><i>Giải:</i> $12 = 2^2\\cdot 3;\\ 18 = 2\\cdot 3^2$. Thừa số chung với mũ nhỏ nhất là $2\\cdot 3 = 6$. Suy ra $\\dfrac{12}{18} = \\dfrac{12:6}{18:6} = \\dfrac{2}{3}$.', tip: 'ƯCLN giúp rút gọn phân số về tối giản chỉ trong 1 bước!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Khi tìm ƯCLN bằng phân tích TSNT, ta chọn các thừa số nguyên tố:', ['Chung với số mũ nhỏ nhất', 'Chung và riêng với số mũ lớn nhất', 'Chỉ thừa số riêng', 'Chung với số mũ lớn nhất'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Hai số $a$ và $b$ nguyên tố cùng nhau khi:', ['$\\text{ƯCLN}(a, b) = 1$', '$\\text{ƯCLN}(a, b) = 0$', '$\\text{ƯCLN}(a, b) = 2$', '$a = b$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Cặp số nào sau đây nguyên tố cùng nhau?', ['$4$ và $9$', '$4$ và $6$', '$6$ và $9$', '$10$ và $15$'], 'A', '$\\text{ƯCLN}(4, 9) = 1$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Ước chung lớn nhất của $5$ và $10$ là:', ['$5$', '$10$', '$1$', '$2$'], 'A', 'Vì $10 \\vdots 5$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Phân số nào sau đây là phân số <b>tối giản</b>?', ['$\\dfrac{3}{5}$', '$\\dfrac{2}{4}$', '$\\dfrac{6}{9}$', '$\\dfrac{5}{10}$'], 'A', '$\\text{ƯCLN}(3, 5) = 1$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'TH', 'Tập hợp ước chung $\\text{ƯC}(6, 9)$ là:', ['$\\{1; 3\\}$', '$\\{1; 2; 3\\}$', '$\\{3\\}$', '$\\{1; 3; 6\\}$'], 'A', 'Các ước của $\\text{ƯCLN}(6, 9) = 3$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Rút gọn phân số $\\dfrac{8}{12}$ về tối giản ta được:', ['$\\dfrac{2}{3}$', '$\\dfrac{4}{6}$', '$\\dfrac{1}{2}$', '$\\dfrac{3}{4}$'], 'A', 'Chia cả tử và mẫu cho $\\text{ƯCLN}(8, 12) = 4$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Nếu $a \\vdots b$ thì $\\text{ƯCLN}(a, b)$ bằng:', ['$b$', '$a$', '$1$', '$a \\cdot b$'], 'A', 'Lấy số nhỏ hơn.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', '$\\text{ƯCLN}(12, 18)$ bằng:', ['$6$', '$3$', '$12$', '$36$'], 'A', '$12 = 2^2\\cdot 3,\\ 18 = 2\\cdot 3^2$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', '$\\text{ƯCLN}(a, 1)$ với mọi số tự nhiên $a \\ge 1$ bằng:', ['$1$', '$a$', '$0$', '$2$'], 'A', '', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tìm $\\text{ƯCLN}(4, 6)$.', 2, 'Nhập số', '', '$2$.'),
+          sh('q12', 'NB', 'Tìm $\\text{ƯCLN}(8, 16)$.', 8, 'Nhập số', 'Vì $16 \\vdots 8$.', '$8$.'),
+          sh('q13', 'NB', 'Tìm $\\text{ƯCLN}(7, 11)$.', 1, 'Nhập số', 'Hai số nguyên tố khác nhau.', '$1$.'),
+          sh('q14', 'TH', 'Tìm $\\text{ƯCLN}(15, 25)$.', 5, 'Nhập số', '$15 = 3\\cdot 5,\\ 25 = 5^2$.', '$5$.'),
+          sh('q15', 'TH', 'Tìm $\\text{ƯCLN}(12, 20)$.', 4, 'Nhập số', '$12 = 2^2\\cdot 3,\\ 20 = 2^2\\cdot 5$.', '$4$.'),
+          sh('q16', 'VD', 'Chia đều $12$ quyển vở và $18$ cây bút vào nhiều phần quà nhất có thể. Số phần quà là:', 6, 'Nhập số', 'Tính $\\text{ƯCLN}(12, 18)$.', '<b>6</b> phần quà.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai:', [
+            ['$\\text{ƯCLN}(6, 12) = 6$.', true, 'Đúng.'],
+            ['$\\text{ƯCLN}(3, 5) = 1$.', true, 'Đúng.'],
+            ['$4$ và $8$ nguyên tố cùng nhau.', false, 'Sai! $\\text{ƯCLN}(4, 8) = 4$.'],
+            ['Phân số $\\dfrac{4}{7}$ là tối giản.', true, 'Đúng.']
+          ], 'Ôn chắc khái niệm ƯCLN.'),
+          tf('q18', 'TH', 'Xét hai số $10$ và $15$:', [
+            ['$10 = 2 \\cdot 5$.', true, 'Đúng.'],
+            ['$15 = 3 \\cdot 5$.', true, 'Đúng.'],
+            ['$\\text{ƯCLN}(10, 15) = 5$.', true, 'Đúng.'],
+            ['$\\text{ƯC}(10, 15) = \\{1; 2; 5\\}$.', false, 'Sai! $2$ không là ước của $15$.']
+          ], 'Chỉ lấy ước chung.'),
+          mt('q19', 'NB', 'Nối đúng cặp số với $\\text{ƯCLN}$:', [
+            ['$(4; 6)$', '2'],
+            ['$(6; 9)$', '3'],
+            ['$(8; 12)$', '4'],
+            ['$(10; 15)$', '5']
+          ], 'Luyện tìm nhanh ƯCLN.'),
+          mt('q20', 'TH', 'Nối đúng phân số với dạng tối giản:', [
+            ['$\\dfrac{4}{6}$', '2/3'],
+            ['$\\dfrac{6}{8}$', '3/4'],
+            ['$\\dfrac{10}{15}$', '2/3'],
+            ['$\\dfrac{5}{20}$', '1/4']
+          ], 'Chia cả tử và mẫu cho ƯCLN.')
+        ]
+      },
+      {
+        id: 'b12', ch: 'c2', kind: 'lesson', num: 'B12',
+        title: 'Bài 12: Bội chung. Bội chung nhỏ nhất',
+        desc: 'Tìm BC, BCNN và ứng dụng quy đồng mẫu số các phân số (20 câu).',
+        theory: [
+          { t: 'Quy tắc tìm BCNN & Ứng dụng', b: '1. Phân tích mỗi số ra thừa số nguyên tố.<br/>2. Chọn các thừa số nguyên tố <b>CHUNG VÀ RIÊNG</b>.<br/>3. Lập tích các thừa số đã chọn, mỗi thừa số lấy với <b>số mũ LỚN NHẤT</b>.<br/>• Nếu $a \\vdots b$ thì <b>$\\text{BCNN}(a, b) = a$</b>.<br/>• Nếu $a, b$ nguyên tố cùng nhau thì <b>$\\text{BCNN}(a, b) = a \\cdot b$</b>.', tip: 'Phân biệt nhanh: <b>ƯCLN</b> = <i>Chung, mũ nhỏ nhất</i>; <b>BCNN</b> = <i>Chung & riêng, mũ lớn nhất</i>!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tìm $\\text{BCNN}(12, 18)$.<br/><i>Giải:</i> $12 = 2^2\\cdot 3;\\ 18 = 2\\cdot 3^2$. Thừa số chung và riêng với mũ lớn nhất là $2^2\\cdot 3^2 = 4\\cdot 9 = 36$.', tip: 'BCNN chính là mẫu số chung nhỏ nhất khi quy đồng phân số!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Khi tìm BCNN bằng phân tích TSNT, ta chọn các thừa số nguyên tố:', ['Chung và riêng với số mũ lớn nhất', 'Chung với số mũ nhỏ nhất', 'Chỉ thừa số chung', 'Chỉ thừa số riêng'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Nếu $a \\vdots b$ thì $\\text{BCNN}(a, b)$ bằng:', ['$a$', '$b$', '$1$', '$a \\cdot b$'], 'A', 'Lấy số lớn hơn.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Nếu $a$ và $b$ nguyên tố cùng nhau thì $\\text{BCNN}(a, b)$ bằng:', ['$a \\cdot b$', '$1$', '$a$', '$b$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'BCNN của $4$ và $8$ là:', ['$8$', '$4$', '$32$', '$2$'], 'A', 'Vì $8 \\vdots 4$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'BCNN của $3$ và $5$ là:', ['$15$', '$1$', '$8$', '$30$'], 'A', 'Nguyên tố cùng nhau: $3 \\cdot 5$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'BCNN của $4$ và $6$ là:', ['$12$', '$24$', '$2$', '$6$'], 'A', '$4 = 2^2,\\ 6 = 2\\cdot 3 \\Rightarrow 2^2\\cdot 3$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Mẫu số chung nhỏ nhất của hai phân số $\\dfrac{1}{4}$ và $\\dfrac{1}{6}$ là:', ['$12$', '$24$', '$10$', '$6$'], 'A', 'Chính là $\\text{BCNN}(4, 6)$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'BCNN của $10$ và $15$ là:', ['$30$', '$150$', '$5$', '$60$'], 'A', '$10 = 2\\cdot 5,\\ 15 = 3\\cdot 5$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'BCNN của $2; 3$ và $4$ là:', ['$12$', '$24$', '$6$', '$8$'], 'A', '$2^2 \\cdot 3 = 12$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Số nào sau đây là bội chung của $4$ và $6$?', ['$24$', '$16$', '$18$', '$10$'], 'A', 'Phải chia hết cho cả $4$ và $6$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tìm $\\text{BCNN}(2, 5)$.', 10, 'Nhập số', '$2 \\cdot 5$.', '$10$.'),
+          sh('q12', 'NB', 'Tìm $\\text{BCNN}(6, 12)$.', 12, 'Nhập số', 'Vì $12 \\vdots 6$.', '$12$.'),
+          sh('q13', 'TH', 'Tìm $\\text{BCNN}(6, 9)$.', 18, 'Nhập số', '$2 \\cdot 3^2$.', '$18$.'),
+          sh('q14', 'TH', 'Tìm $\\text{BCNN}(8, 12)$.', 24, 'Nhập số', '$2^3 \\cdot 3$.', '$24$.'),
+          sh('q15', 'TH', 'Tìm mẫu số chung nhỏ nhất của $\\dfrac{1}{3}$ và $\\dfrac{1}{4}$.', 12, 'Nhập số', '$\\text{BCNN}(3, 4)$.', '$12$.'),
+          sh('q16', 'VD', 'Hai đèn nháy sau mỗi $4$ giây và $6$ giây. Sau ít nhất bao nhiêu giây cả hai cùng nháy lại?', 12, 'Nhập số', 'Tính $\\text{BCNN}(4, 6)$.', '<b>12</b> giây.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai:', [
+            ['$\\text{BCNN}(2, 3) = 6$.', true, 'Đúng.'],
+            ['$\\text{BCNN}(5, 10) = 10$.', true, 'Đúng.'],
+            ['$\\text{BCNN}(4, 6) = 24$.', false, 'Sai! Nhỏ nhất là $12$.'],
+            ['Mọi bội chung đều chia hết cho BCNN.', true, 'Đúng.']
+          ], 'Chú ý từ “nhỏ nhất”.'),
+          tf('q18', 'TH', 'Xét mối liên hệ giữa $6$ và $9$:', [
+            ['$\\text{ƯCLN}(6, 9) = 3$.', true, 'Đúng.'],
+            ['$\\text{BCNN}(6, 9) = 18$.', true, 'Đúng.'],
+            ['$\\text{ƯCLN} \\cdot \\text{BCNN} = 6 \\cdot 9$.', true, '$3 \\cdot 18 = 54 = 6 \\cdot 9$.'],
+            ['$\\text{BCNN}(6, 9) = 3$.', false, 'Sai! $3$ là ƯCLN.']
+          ], 'Không nhầm ƯCLN và BCNN.'),
+          mt('q19', 'NB', 'Nối đúng cặp số với $\\text{BCNN}$:', [
+            ['$(2; 3)$', '6'],
+            ['$(4; 6)$', '12'],
+            ['$(6; 9)$', '18'],
+            ['$(10; 15)$', '30']
+          ], 'Luyện tìm nhanh BCNN.'),
+          mt('q20', 'TH', 'Phân biệt nhanh ƯCLN và BCNN:', [
+            ['ƯCLN', 'Chung, mũ nhỏ nhất'],
+            ['BCNN', 'Chung & riêng, mũ lớn nhất'],
+            ['Rút gọn phân số', 'Dùng ƯCLN'],
+            ['Quy đồng mẫu số', 'Dùng BCNN']
+          ], 'Hoàn tất trọn bộ Chương II Toán 6!')
+        ]
+      },
+      {
+        id: 'tx2', ch: 'c2', kind: 'exam', num: 'Đề TX2', durationMin: 15,
+        title: 'Đề kiểm tra thường xuyên Chương II (15 phút)',
+        desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
+        theory: [],
+        questions: [
+          mcq('q1', 'NB', 'Số nào chia hết cho $3$?', ['$123$', '$124$', '$125$', '$122$'], 'A', '', '$1+2+3=6 \\vdots 3$.', 'b09'),
+          sh('q2', 'NB', 'Tìm $\\text{ƯCLN}(8, 12)$.', 4, 'Nhập số', '', '$4$.', 'b11'),
+          sh('q3', 'TH', 'Tìm $\\text{BCNN}(6, 8)$.', 24, 'Nhập số', '', '$24$.', 'b12'),
+          mcq('q4', 'NB', 'Số nào sau đây là số nguyên tố?', ['$13$', '$15$', '$21$', '$9$'], 'A', '', 'Chọn <b>A</b>.', 'b10'),
+          tf('q5', 'NB', 'Xét tính đúng/sai:', [
+            ['$1$ là hợp số.', false, 'Sai! $1$ không là hợp số, không là số nguyên tố.'],
+            ['$2$ là số nguyên tố chẵn duy nhất.', true, 'Đúng.'],
+            ['$\\text{ƯCLN}(5, 9) = 1$.', true, 'Đúng.'],
+            ['$20$ chia hết cho $5$.', true, 'Đúng.']
+          ], '', 'b10')
+        ]
+      },
+      {
+        id: 'b02', ch: 'c1', kind: 'lesson', num: 'B2',
+        title: 'Bài 2: Cách ghi số tự nhiên',
+        desc: 'Hệ thập phân, giá trị chữ số theo hàng, cấu tạo số & số La Mã (20 câu).',
+        theory: [
+          { t: 'Hệ thập phân & Số La Mã', b: '• Trong hệ thập phân, mỗi số được viết bằng 10 chữ số: $0; 1; 2; \\dots; 9$.<br/>• Giá trị của mỗi chữ số phụ thuộc vào <b>hàng</b> của nó (đơn vị, chục, trăm, nghìn...).<br/>• <b>Số La Mã cơ bản:</b> $I = 1;\\ V = 5;\\ X = 10$. Ví dụ: $IV = 4;\\ IX = 9;\\ XIV = 14;\\ XIX = 19;\\ XX = 20$.', tip: 'Chữ số <b>$I$ đứng bên trái</b> $V$ hoặc $X$ thì <b>trừ đi $1$</b>; đứng bên phải thì <b>cộng thêm $1$</b>!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Đọc số La Mã $XVI$ và $XXIV$.<br/><i>Giải:</i> $XVI = 10 + 5 + 1 = 16$; &nbsp; $XXIV = 20 + 4 = 24$.', tip: 'Chữ số $0$ không bao giờ đứng ở hàng cao nhất của số có nhiều chữ số!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Trong số $25\\,438$, chữ số $5$ thuộc hàng nào?', ['Hàng nghìn', 'Hàng trăm', 'Hàng chục', 'Hàng chục nghìn'], 'A', 'Đếm từ phải sang trái: đơn vị, chục, trăm, nghìn.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Giá trị của chữ số $7$ trong số $47\\,210$ là:', ['$7\\,000$', '$700$', '$70$', '$7$'], 'A', 'Chữ số $7$ đứng ở hàng nghìn.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Số La Mã IX biểu thị số tự nhiên nào?', ['$9$', '$11$', '$10$', '$4$'], 'A', '$I$ đứng trước $X$: $10 - 1 = 9$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Số La Mã XIV biểu thị số tự nhiên nào?', ['$14$', '$16$', '$15$', '$9$'], 'A', '$X = 10$ và $IV = 4$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Số $19$ viết bằng số La Mã là:', ['XIX', 'XXI', 'IXX', 'XIV'], 'A', '$10 + 9 = X + IX$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Số tự nhiên nhỏ nhất có 3 chữ số khác nhau là:', ['$102$', '$100$', '$123$', '$120$'], 'A', 'Hàng trăm là $1$, hàng chục là $0$, hàng đơn vị là $2$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Số tự nhiên lớn nhất có 2 chữ số là:', ['$99$', '$98$', '$100$', '$90$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Số $\\overline{ab}$ được biểu diễn theo cấu tạo thập phân là:', ['$10a + b$', '$a + b$', '$ab$', '$10b + a$'], 'A', '$a$ ở hàng chục, $b$ ở hàng đơn vị.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Trong hệ thập phân, có tất cả bao nhiêu chữ số để ghi số tự nhiên?', ['$10$', '$9$', '$8$', 'Vô số'], 'A', 'Từ $0$ đến $9$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Chữ số $0$ <b>không thể</b> đứng ở vị trí nào của số có 3 chữ số?', ['Hàng trăm', 'Hàng chục', 'Hàng đơn vị', 'Cả 3 vị trí'], 'A', 'Nếu $0$ ở hàng trăm thì chỉ còn số 2 chữ số.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Số La Mã XVI biểu thị số tự nhiên nào?', 16, 'Nhập số', '$10 + 5 + 1$.', '$16$.'),
+          sh('q12', 'NB', 'Số La Mã XXIV biểu thị số tự nhiên nào?', 24, 'Nhập số', '$20 + 4$.', '$24$.'),
+          sh('q13', 'NB', 'Giá trị của chữ số $3$ trong số $138$ là bao nhiêu?', 30, 'Nhập số', 'Chữ số $3$ ở hàng chục.', '$30$.'),
+          sh('q14', 'TH', 'Số liền sau của số $999$ là số nào?', 1000, 'Nhập số', '$999 + 1$.', '$1000$.'),
+          sh('q15', 'TH', 'Có bao nhiêu số tự nhiên có 1 chữ số?', 10, 'Nhập số', 'Từ $0$ đến $9$.', '<b>10</b> số.'),
+          sh('q16', 'VD', 'Viết số tự nhiên nhỏ nhất có 4 chữ số khác nhau.', 1023, 'Nhập số', 'Chữ số hàng nghìn là $1$, sau đó $0, 2, 3$.', '$1023$.'),
+          tf('q17', 'NB', 'Xét các số La Mã sau:', [
+            ['$IV = 4$.', true, 'Đúng.'],
+            ['$VI = 6$.', true, 'Đúng.'],
+            ['$XI = 9$.', false, 'Sai! $XI = 11$, còn $IX = 9$.'],
+            ['$XX = 20$.', true, 'Đúng.']
+          ], 'Chú ý vị trí chữ số I.'),
+          tf('q18', 'NB', 'Xét cấu tạo số $3\\,508$:', [
+            ['Chữ số hàng nghìn là $3$.', true, 'Đúng.'],
+            ['Chữ số hàng trăm là $5$.', true, 'Đúng.'],
+            ['Chữ số hàng chục là $8$.', false, 'Sai! Hàng chục là $0$.'],
+            ['$3\\,508 = 3\\,000 + 500 + 8$.', true, 'Đúng.']
+          ], 'Đọc kỹ từng hàng.'),
+          mt('q19', 'NB', 'Nối đúng số La Mã với số tự nhiên:', [
+            ['IV', '4'],
+            ['IX', '9'],
+            ['XIV', '14'],
+            ['XIX', '19']
+          ], '4 số La Mã dễ nhầm nhất.'),
+          mt('q20', 'TH', 'Nối đúng mô tả với số tương ứng:', [
+            ['Nhỏ nhất có 2 chữ số', '10'],
+            ['Lớn nhất có 2 chữ số', '99'],
+            ['Nhỏ nhất có 3 chữ số khác nhau', '102'],
+            ['Số liền trước của 1000', '999']
+          ], 'Ôn nhanh Bài 2.')
+        ]
+      },
+      {
+        id: 'b03', ch: 'c1', kind: 'lesson', num: 'B3',
+        title: 'Bài 3: Thứ tự trong tập hợp các số tự nhiên',
+        desc: 'Tia số, số liền trước/liền sau, so sánh & tính chất bắc cầu trên ℕ (20 câu).',
+        theory: [
+          { t: 'Thứ tự trên tia số & So sánh', b: '• $\\mathbb{N} = \\{0; 1; 2; 3; \\dots\\}$; &nbsp; $\\mathbb{N}^* = \\{1; 2; 3; \\dots\\}$.<br/>• Trên tia số nằm ngang, số bên trái luôn <b>nhỏ hơn</b> số bên phải.<br/>• Số tự nhiên $a$ có <b>số liền sau</b> là $a + 1$; với $a &gt; 0$ có <b>số liền trước</b> là $a - 1$.' + SVG_SET_N, tip: 'Số $0$ là số tự nhiên <b>nhỏ nhất</b> và <b>không có số tự nhiên liền trước</b>!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Liệt kê các số tự nhiên $x$ thỏa mãn $10 &lt; x \\le 14$.<br/><i>Giải:</i> $x \\in \\{11; 12; 13; 14\\}$ (vì không lấy $10$, có lấy $14$).', tip: 'Dấu $\\le$ là có lấy đầu mút, dấu $&lt;$ là không lấy đầu mút!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Tập hợp các số tự nhiên khác $0$ kí hiệu là:', ['$\\mathbb{N}^*$', '$\\mathbb{N}$', '$\\mathbb{Z}$', '$\\mathbb{Q}$'], 'A', 'Dấu $*$ bỏ đi số $0$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Số tự nhiên nhỏ nhất là:', ['$0$', '$1$', '$-1$', 'Không có'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Số tự nhiên nào <b>không có</b> số liền trước trong $\\mathbb{N}$?', ['$0$', '$1$', '$2$', '$10$'], 'A', 'Vì $0$ là số nhỏ nhất của $\\mathbb{N}$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Số liền sau của số $2025$ là:', ['$2026$', '$2024$', '$2027$', '$2023$'], 'A', 'Cộng thêm $1$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Số liền trước của số $100$ là:', ['$99$', '$101$', '$98$', '$90$'], 'A', 'Trừ đi $1$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Trên tia số nằm ngang, điểm $3$ nằm ở phía nào so với điểm $7$?', ['Bên trái', 'Bên phải', 'Trùng nhau', 'Phía trên'], 'A', 'Số nhỏ hơn nằm bên trái.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Khẳng định nào sau đây đúng?', ['$0 \\in \\mathbb{N}$', '$0 \\in \\mathbb{N}^*$', '$1 \\notin \\mathbb{N}^*$', '$-2 \\in \\mathbb{N}$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Nếu $a &lt; b$ và $b &lt; c$ thì kết luận đúng là:', ['$a &lt; c$', '$a &gt; c$', '$a = c$', 'Không so sánh được'], 'A', 'Tính chất bắc cầu.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Dãy số nào được sắp xếp theo thứ tự <b>tăng dần</b>?', ['$0; 2; 5; 9$', '$9; 5; 2; 0$', '$2; 0; 5; 9$', '$0; 9; 5; 2$'], 'A', 'Số sau lớn hơn số trước.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Số nào sau đây nằm giữa $15$ và $18$?', ['$16$', '$14$', '$19$', '$15$'], 'A', '$15 &lt; x &lt; 18$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tìm số tự nhiên liền sau của $99$.', 100, 'Nhập số', '$99 + 1$.', '$100$.'),
+          sh('q12', 'NB', 'Tìm số tự nhiên liền trước của $50$.', 49, 'Nhập số', '$50 - 1$.', '$49$.'),
+          sh('q13', 'TH', 'Có bao nhiêu số tự nhiên $x$ thỏa mãn $10 &lt; x &lt; 15$?', 4, 'Nhập số', 'Liệt kê: $11; 12; 13; 14$.', '<b>4</b> số.'),
+          sh('q14', 'TH', 'Có bao nhiêu số tự nhiên $x$ thỏa mãn $3 \\le x \\le 8$?', 6, 'Nhập số', 'Liệt kê: $3; 4; 5; 6; 7; 8$.', '<b>6</b> số.'),
+          sh('q15', 'TH', 'Tìm tổng của số liền trước và số liền sau của số $10$.', 20, 'Nhập số', '$9 + 11$.', '$20$.'),
+          sh('q16', 'VD', 'Tìm số tự nhiên $x$ biết $x$ nằm giữa $20$ và $23$, đồng thời $x$ là số chẵn.', 22, 'Nhập số', 'Trong $\\{21; 22\\}$ chọn số chẵn.', '$22$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai với $\\mathbb{N}$ và $\\mathbb{N}^*$:', [
             ['$0 \\in \\mathbb{N}$.', true, 'Đúng.'],
-            ['$0 \\in \\mathbb{N}^*$.', false, 'Sai! $\\mathbb{N}^*$ không chứa số $0$.'],
-            ['$1 \\in \\mathbb{N}^*$.', true, 'Đúng.'],
-            ['Tập $\\mathbb{N}$ có vô số phần tử.', true, 'Đúng.']
-          ], 'Phân biệt $\\mathbb{N}$ và $\\mathbb{N}^*$.'),
-          tf('q18', 'TH', 'Xét các quy tắc lũy thừa với số mũ tự nhiên:', [
-            ['$a^m \\cdot a^n = a^{m+n}$.', true, 'Đúng.'],
-            ['$a^m : a^n = a^{m-n}$ ($a \\ne 0, m \\ge n$).', true, 'Đúng.'],
-            ['$5^0 = 0$.', false, 'Sai! $5^0 = 1$.'],
-            ['$2^3 = 8$.', true, 'Đúng.']
-          ], 'Cẩn thận với $a^0 = 1$.'),
-          mt('q19', 'NB', 'Nối đúng kí hiệu với ý nghĩa:', [
-            ['$\\in$', 'Thuộc'],
-            ['$\\notin$', 'Không thuộc'],
-            ['$\\mathbb{N}$', 'Số tự nhiên'],
-            ['$\\mathbb{N}^*$', 'Số tự nhiên khác 0']
-          ], '4 kí hiệu cơ bản Chương I.'),
+            ['$0 \\notin \\mathbb{N}^*$.', true, 'Đúng.'],
+            ['Số tự nhiên lớn nhất là $1\\,000\\,000$.', false, 'Sai! Không có số tự nhiên lớn nhất.'],
+            ['Mọi số tự nhiên đều có số liền sau.', true, 'Đúng.']
+          ], 'Chú ý không có số tự nhiên lớn nhất.'),
+          tf('q18', 'NB', 'Xét tính đúng/sai về thứ tự trên tia số:', [
+            ['Điểm $2$ nằm bên trái điểm $5$.', true, 'Đúng.'],
+            ['Điểm $8$ nằm bên phải điểm $4$.', true, 'Đúng.'],
+            ['$a &lt; b$ nghĩa là $a$ nằm bên phải $b$.', false, 'Sai! Nằm bên trái $b$.'],
+            ['Số $0$ là điểm gốc của tia số.', true, 'Đúng.']
+          ], 'Ôn kỹ hình ảnh tia số.'),
+          mt('q19', 'NB', 'Nối đúng mỗi kí hiệu với tên gọi:', [
+            ['$\\le$', 'Nhỏ hơn hoặc bằng'],
+            ['$\\ge$', 'Lớn hơn hoặc bằng'],
+            ['$&lt;$', 'Nhỏ hơn'],
+            ['$&gt;$', 'Lớn hơn']
+          ], 'Phân biệt đúng 4 kí hiệu so sánh.'),
+          mt('q20', 'TH', 'Nối đúng mỗi số với số liền sau của nó:', [
+            ['$0$', '1'],
+            ['$9$', '10'],
+            ['$99$', '100'],
+            ['$999$', '1000']
+          ], 'Cộng thêm $1$.')
+        ]
+      },
+      {
+        id: 'b04', ch: 'c1', kind: 'lesson', num: 'B4',
+        title: 'Bài 4: Phép cộng và phép trừ số tự nhiên',
+        desc: 'Tính chất giao hoán, kết hợp, tính nhanh và tìm x trong phép cộng/trừ (20 câu).',
+        theory: [
+          { t: 'Tính chất phép cộng & Phép trừ', b: '• <b>Giao hoán:</b> $a + b = b + a$.<br/>• <b>Kết hợp:</b> $(a + b) + c = a + (b + c)$.<br/>• <b>Cộng với $0$:</b> $a + 0 = 0 + a = a$.<br/>• <b>Tìm $x$:</b> Muốn tìm số hạng chưa biết, lấy <b>tổng trừ số hạng đã biết</b>; muốn tìm số bị trừ, lấy <b>hiệu cộng số trừ</b>.', tip: 'Khi tính nhanh, hãy ghép các cặp số có tổng tròn chục, tròn trăm ($2 + 8, 25 + 75, \\dots$).' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính nhanh $36 + 89 + 64$.<br/><i>Giải:</i> $(36 + 64) + 89 = 100 + 89 = 189$.', tip: 'Phép trừ không có tính giao hoán!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Tính chất giao hoán của phép cộng là:', ['$a + b = b + a$', '$a + 0 = a$', '$a - b = b - a$', '$a + b = a - b$'], 'A', 'Đổi chỗ hai số hạng thì tổng không đổi.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Trong phép tính $a - b = c$, $a$ được gọi là:', ['Số bị trừ', 'Số trừ', 'Hiệu', 'Số hạng'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Trong phép tính $x + 5 = 12$, muốn tìm $x$ ta lấy:', ['$12 - 5$', '$12 + 5$', '$5 - 12$', '$12 \\cdot 5$'], 'A', 'Tìm số hạng chưa biết.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Kết quả của phép tính $45 + 0$ là:', ['$45$', '$0$', '$46$', '$44$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Kết quả của phép tính $32 - 32$ là:', ['$0$', '$32$', '$64$', '$1$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q6', 'TH', 'Tính nhanh $27 + 65 + 73$ ta nên nhóm:', ['$(27 + 73) + 65$', '$(27 + 65) + 73$', '$(65 + 73) + 27$', 'Cộng lần lượt'], 'A', '$27 + 73 = 100$ tròn trăm.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Điều kiện để thực hiện được phép trừ $a - b$ trong tập $\\mathbb{N}$ là:', ['$a \\ge b$', '$a &lt; b$', '$a = 0$', '$b = 0$'], 'A', 'Số bị trừ phải lớn hơn hoặc bằng số trừ.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Tìm $x$ biết $x - 15 = 20$:', ['$x = 35$', '$x = 5$', '$x = 15$', '$x = 20$'], 'A', '$x = 20 + 15$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Tìm $x$ biết $40 - x = 12$:', ['$x = 28$', '$x = 52$', '$x = 12$', '$x = 40$'], 'A', '$x = 40 - 12$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Tổng của $1 + 2 + 3 + 4 + 5$ bằng:', ['$15$', '$10$', '$20$', '$12$'], 'A', '', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $48 + 52$.', 100, 'Nhập số', 'Ghép hàng đơn vị $8 + 2 = 10$.', '$100$.'),
+          sh('q12', 'NB', 'Tính $100 - 37$.', 63, 'Nhập số', '$100 - 30 = 70 \\to 70 - 7 = 63$.', '$63$.'),
+          sh('q13', 'TH', 'Tính nhanh $36 + 89 + 64$.', 189, 'Nhập số', 'Nhóm $(36 + 64) + 89$.', '$100 + 89 = 189$.'),
+          sh('q14', 'TH', 'Tìm $x$ biết $x + 24 = 60$.', 36, 'Nhập số', '$x = 60 - 24$.', '$36$.'),
+          sh('q15', 'TH', 'Tìm $x$ biết $x - 18 = 22$.', 40, 'Nhập số', '$x = 22 + 18$.', '$40$.'),
+          sh('q16', 'VD', 'Tính nhanh $199 + 345 + 1$.', 545, 'Nhập số', 'Nhóm $(199 + 1) + 345$.', '$200 + 345 = 545$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai của phép cộng và phép trừ:', [
+            ['$a + b = b + a$.', true, 'Đúng.'],
+            ['$a - b = b - a$.', false, 'Sai! Phép trừ không giao hoán.'],
+            ['$a + 0 = a$.', true, 'Đúng.'],
+            ['$a - 0 = a$.', true, 'Đúng.']
+          ], 'Phép trừ không có tính giao hoán.'),
+          tf('q18', 'TH', 'Xét cách tìm $x$ sau đây:', [
+            ['$x + 3 = 10 \\Rightarrow x = 7$.', true, 'Đúng.'],
+            ['$x - 4 = 6 \\Rightarrow x = 10$.', true, 'Đúng.'],
+            ['$15 - x = 5 \\Rightarrow x = 10$.', true, 'Đúng.'],
+            ['$10 - x = 3 \\Rightarrow x = 13$.', false, 'Sai! Phải là $x = 10 - 3 = 7$.']
+          ], 'Cẩn thận khi tìm số trừ.'),
+          mt('q19', 'NB', 'Nối đúng tên gọi thành phần trong $15 - 6 = 9$:', [
+            ['$15$', 'Số bị trừ'],
+            ['$6$', 'Số trừ'],
+            ['$9$', 'Hiệu'],
+            ['$15 - 6$', 'Phép trừ']
+          ], 'Nhớ chắc tên gọi.'),
+          mt('q20', 'TH', 'Nối đúng cặp số có tổng tròn $100$:', [
+            ['$27$', '73'],
+            ['$36$', '64'],
+            ['$45$', '55'],
+            ['$18$', '82']
+          ], 'Mẹo tính nhanh siêu tốc.')
+        ]
+      },
+      {
+        id: 'b05', ch: 'c1', kind: 'lesson', num: 'B5',
+        title: 'Bài 5: Phép nhân và phép chia số tự nhiên',
+        desc: 'Tính chất phân phối, nhân chia nhanh, phép chia có dư & tìm x (20 câu).',
+        theory: [
+          { t: 'Tính chất & Phép chia có dư', b: '• <b>Giao hoán & Kết hợp:</b> $a\\cdot b = b\\cdot a$; &nbsp; $(a\\cdot b)\\cdot c = a\\cdot(b\\cdot c)$.<br/>• <b>Phân phối:</b> $a\\cdot(b + c) = a\\cdot b + a\\cdot c$.<br/>• <b>Phép chia có dư:</b> $a = b\\cdot q + r$ với <b>$0 \\le r &lt; b$</b> ($r = 0$ là phép chia hết).', tip: 'Khi tính nhanh nhớ cặp vàng: <b>$2 \\cdot 5 = 10$</b>; <b>$4 \\cdot 25 = 100$</b>; <b>$8 \\cdot 125 = 1\\,000$</b>!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính nhanh $36 \\cdot 28 + 36 \\cdot 72$.<br/><i>Giải:</i> $36 \\cdot (28 + 72) = 36 \\cdot 100 = 3\\,600$.', tip: 'Luôn kiểm tra số dư $r$ nhỏ hơn số chia $b$!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Tính chất phân phối của phép nhân đối với phép cộng là:', ['$a(b + c) = ab + ac$', '$a(b + c) = ab + c$', '$a + (bc) = ab + ac$', '$a(b - c) = ab + ac$'], 'A', 'Nhân $a$ lần lượt với từng số hạng trong ngoặc.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Trong phép chia có dư $a = b\\cdot q + r$ ($b \\ne 0$), điều kiện của số dư $r$ là:', ['$0 \\le r &lt; b$', '$0 &lt; r \\le b$', '$r &gt; b$', '$r \\ge b$'], 'A', 'Số dư luôn nhỏ hơn số chia.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Mọi số tự nhiên nhân với $0$ đều bằng:', ['$0$', 'Chính nó', '$1$', '$10$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Mọi số tự nhiên nhân với $1$ đều bằng:', ['Chính nó', '$1$', '$0$', 'Gấp đôi'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Trong phép chia $x : 5 = 4$, muốn tìm $x$ ta tính:', ['$4 \\cdot 5$', '$5 : 4$', '$4 + 5$', '$5 - 4$'], 'A', 'Số bị chia = Thương × Số chia.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Phép chia $17 : 5$ có số dư là:', ['$2$', '$3$', '$1$', '$4$'], 'A', '$17 = 5\\cdot 3 + 2$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Tính nhanh $25 \\cdot 19 \\cdot 4$ ta nên nhóm:', ['$(25 \\cdot 4) \\cdot 19$', '$(25 \\cdot 19) \\cdot 4$', '$(19 \\cdot 4) \\cdot 25$', 'Nhân lần lượt'], 'A', '$25 \\cdot 4 = 100$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Kết quả của phép tính $125 \\cdot 8$ là:', ['$1\\,000$', '$100$', '$10\\,000$', '$900$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Tìm $x$ biết $3\\cdot x = 27$:', ['$x = 9$', '$x = 24$', '$x = 30$', '$x = 81$'], 'A', '$x = 27 : 3$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Tính nhanh $36 \\cdot 28 + 36 \\cdot 72$:', ['$3\\,600$', '$360$', '$1\\,000$', '$7\\,200$'], 'A', 'Đặt thừa số chung $36(28 + 72) = 36 \\cdot 100$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $4 \\cdot 25$.', 100, 'Nhập số', 'Cặp số tròn trăm quen thuộc.', '$100$.'),
+          sh('q12', 'NB', 'Tính $120 : 6$.', 20, 'Nhập số', '$12 : 6 = 2$, thêm số $0$.', '$20$.'),
+          sh('q13', 'TH', 'Tính nhanh $125 \\cdot 7 \\cdot 8$.', 7000, 'Nhập số', 'Nhóm $(125 \\cdot 8) \\cdot 7$.', '$1\\,000 \\cdot 7 = 7\\,000$.'),
+          sh('q14', 'TH', 'Tìm $x$ biết $x : 6 = 9$.', 54, 'Nhập số', '$x = 9 \\cdot 6$.', '$54$.'),
+          sh('q15', 'TH', 'Tìm số dư của phép chia $29 : 6$.', 5, 'Nhập số', '$29 = 6 \\cdot 4 + 5$.', '$5$.'),
+          sh('q16', 'VD', 'Tính nhanh $45 \\cdot 19 + 45 \\cdot 81$.', 4500, 'Nhập số', '$45 \\cdot (19 + 81) = 45 \\cdot 100$.', '$4\\,500$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai của phép nhân và chia:', [
+            ['$a \\cdot b = b \\cdot a$.', true, 'Đúng.'],
+            ['$a \\cdot 1 = a$.', true, 'Đúng.'],
+            ['$a : 0 = 0$.', false, 'Sai! Không có phép chia cho $0$.'],
+            ['$0 : a = 0$ (với $a \\ne 0$).', true, 'Đúng.']
+          ], 'Tuyệt đối không được chia cho $0$.'),
+          tf('q18', 'TH', 'Xét phép chia $23 : 4$:', [
+            ['Thương là $5$.', true, 'Đúng.'],
+            ['Số dư là $3$.', true, 'Đúng.'],
+            ['$23 = 4 \\cdot 5 + 3$.', true, 'Đúng.'],
+            ['Số dư lớn hơn số chia.', false, 'Sai! $3 &lt; 4$.']
+          ], 'Ôn kỹ công thức $a = bq + r$.'),
+          mt('q19', 'NB', 'Nối đúng cặp số nhân tròn chục/trăm/nghìn:', [
+            ['$2 \\cdot 5$', '10'],
+            ['$4 \\cdot 25$', '100'],
+            ['$8 \\cdot 125$', '1000'],
+            ['$20 \\cdot 50$', '1000']
+          ], '4 cặp số tính nhanh vàng.'),
           mt('q20', 'TH', 'Nối đúng phép tính với kết quả:', [
-            ['$2^3$', '8'],
-            ['$3^2$', '9'],
-            ['$10^2$', '100'],
-            ['$9^0$', '1']
-          ], 'Luyện tính nhanh lũy thừa.')
+            ['$25 \\cdot 4 \\cdot 9$', '900'],
+            ['$125 \\cdot 8 \\cdot 3$', '3000'],
+            ['$15 \\cdot 10 + 15 \\cdot 90$', '1500'],
+            ['$48 : 8$', '6']
+          ], 'Luyện tính nhanh Bài 5.')
+        ]
+      },
+      {
+        id: 'b06', ch: 'c1', kind: 'lesson', num: 'B6',
+        title: 'Bài 6: Lũy thừa với số mũ tự nhiên',
+        desc: 'Định nghĩa aⁿ, nhân và chia hai lũy thừa cùng cơ số (20 câu).',
+        theory: [
+          { t: 'Công thức lũy thừa chuẩn SGK', b: '• <b>Định nghĩa:</b> $a^n = \\underbrace{a\\cdot a\\cdot \\dots \\cdot a}_{n\\text{ thừa số}}$ ($n \\in \\mathbb{N}^*$). &nbsp;• <b>Quy ước:</b> $a^1 = a$; &nbsp; $a^0 = 1\\ (a \\ne 0)$.<br/>• <b>Nhân cùng cơ số:</b> $a^m \\cdot a^n = a^{m + n}$.<br/>• <b>Chia cùng cơ số:</b> $a^m : a^n = a^{m - n}$ ($a \\ne 0,\\ m \\ge n$).', tip: 'Cẩn thận bẫy: <b>$2^3 = 2\\cdot 2\\cdot 2 = 8$</b> (KHÔNG phải $2\\cdot 3 = 6$)!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Viết gọn $2^4 \\cdot 2^2$ và $5^7 : 5^3$.<br/><i>Giải:</i><br/>• $2^4 \\cdot 2^2 = 2^{4+2} = 2^6$.<br/>• $5^7 : 5^3 = 5^{7-3} = 5^4$.', tip: 'Giữ nguyên cơ số: nhân thì <b>cộng mũ</b>, chia thì <b>trừ mũ</b>!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Tích $3 \\cdot 3 \\cdot 3 \\cdot 3$ viết dưới dạng lũy thừa là:', ['$3^4$', '$4^3$', '$3 \\cdot 4$', '$12$'], 'A', 'Có $4$ thừa số $3$.', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Giá trị của lũy thừa $2^3$ là:', ['$8$', '$6$', '$9$', '$5$'], 'A', '$2 \\cdot 2 \\cdot 2 = 8$.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Giá trị của $5^0$ là:', ['$1$', '$0$', '$5$', 'Không xác định'], 'A', 'Quy ước $a^0 = 1$ với $a \\ne 0$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Tích $a^m \\cdot a^n$ bằng:', ['$a^{m + n}$', '$a^{m \\cdot n}$', '$a^{m - n}$', '$2a^{m + n}$'], 'A', 'Giữ nguyên cơ số, cộng số mũ.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Thương $a^m : a^n$ ($a \\ne 0,\\ m \\ge n$) bằng:', ['$a^{m - n}$', '$a^{m : n}$', '$a^{m + n}$', '$1$'], 'A', 'Giữ nguyên cơ số, trừ số mũ.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Tích $2^4 \\cdot 2^2$ viết gọn là:', ['$2^6$', '$2^8$', '$4^6$', '$2^2$'], 'A', '$4 + 2 = 6$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'NB', 'Thương $5^7 : 5^3$ viết gọn là:', ['$5^4$', '$5^{10}$', '$1^4$', '$5^3$'], 'A', '$7 - 3 = 4$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Số $1000$ viết dưới dạng lũy thừa cơ số $10$ là:', ['$10^3$', '$10^2$', '$10^4$', '$100^1$'], 'A', 'Có $3$ chữ số $0$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Trong lũy thừa $7^4$, cơ số và số mũ lần lượt là:', ['Cơ số $7$, số mũ $4$', 'Cơ số $4$, số mũ $7$', 'Cơ số $7$, số mũ $28$', 'Cơ số $11$, số mũ $4$'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Tìm $n$ biết $2^n = 16$:', ['$n = 4$', '$n = 8$', '$n = 2$', '$n = 3$'], 'A', '$2^4 = 16$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $4^2$.', 16, 'Nhập số', '$4 \\cdot 4$.', '$16$.'),
+          sh('q12', 'NB', 'Tính $3^3$.', 27, 'Nhập số', '$3 \\cdot 3 \\cdot 3$.', '$27$.'),
+          sh('q13', 'NB', 'Tính $10^2$.', 100, 'Nhập số', '$10 \\cdot 10$.', '$100$.'),
+          sh('q14', 'TH', 'Tính $2^2 + 3^2$.', 13, 'Nhập số', '$4 + 9$.', '$13$.'),
+          sh('q15', 'TH', 'Tìm số tự nhiên $n$ biết $3^n = 27$.', 3, 'Nhập số', '$3^3 = 27$.', '$n = 3$.'),
+          sh('q16', 'VD', 'Tính giá trị $5^4 : 5^2$.', 25, 'Nhập số', '$5^4 : 5^2 = 5^2$.', '$25$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai về lũy thừa:', [
+            ['$3^2 = 9$.', true, 'Đúng.'],
+            ['$2^3 = 6$.', false, 'Sai! $2^3 = 8$.'],
+            ['$7^0 = 1$.', true, 'Đúng.'],
+            ['$9^1 = 9$.', true, 'Đúng.']
+          ], 'Tránh nhầm $a^n$ với $a\\cdot n$.'),
+          tf('q18', 'TH', 'Xét các phép toán lũy thừa cùng cơ số:', [
+            ['$3^2 \\cdot 3^4 = 3^6$.', true, 'Đúng.'],
+            ['$5^6 : 5^2 = 5^4$.', true, 'Đúng.'],
+            ['$2^3 \\cdot 2^1 = 2^4$.', true, 'Đúng.'],
+            ['$4^6 : 4^2 = 4^3$.', false, 'Sai! Phải trừ mũ: $4^4$.']
+          ], 'Nhân cộng mũ, chia trừ mũ.'),
+          mt('q19', 'NB', 'Nối đúng lũy thừa với giá trị:', [
+            ['$2^4$', '16'],
+            ['$3^3$', '27'],
+            ['$5^2$', '25'],
+            ['$10^3$', '1000']
+          ], '4 lũy thừa hay gặp nhất.'),
+          mt('q20', 'TH', 'Nối đúng phép tính với kết quả rút gọn:', [
+            ['$2^3 \\cdot 2^2$', '2⁵'],
+            ['$3^5 : 3^2$', '3³'],
+            ['$7^4 : 7^4$', '1'],
+            ['$5^1 \\cdot 5^3$', '5⁴']
+          ], 'Ôn nhanh Bài 6.')
+        ]
+      },
+      {
+        id: 'b07', ch: 'c1', kind: 'lesson', num: 'B7',
+        title: 'Bài 7: Thứ tự thực hiện các phép tính',
+        desc: 'Quy tắc không ngoặc, có ngoặc ( ) → [ ] → { } và tính giá trị biểu thức (20 câu).',
+        theory: [
+          { t: 'Thứ tự thực hiện phép tính', b: '• <b>Không có ngoặc:</b> <b>Lũy thừa</b> $\\to$ <b>Nhân và chia</b> $\\to$ <b>Cộng và trừ</b>.<br/>• <b>Có dấu ngoặc:</b> Trong ngoặc tròn <b>$( )$</b> $\\to$ ngoặc vuông <b>$[ ]$</b> $\\to$ ngoặc nhọn <b>$\\{ \\}$</b>.', tip: 'Khi chỉ có cộng–trừ (hoặc chỉ có nhân–chia), luôn tính từ <b>trái sang phải</b>!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính giá trị biểu thức $2^3 + 3 \\cdot (10 - 6)$.<br/><i>Giải:</i> $2^3 + 3 \\cdot 4 = 8 + 12 = 20$.', tip: 'Tròn trước, vuông giữa, nhọn sau!' }
+        ],
+        questions: [
+          mcq('q1', 'NB', 'Với biểu thức không có ngoặc, ta thực hiện phép tính theo thứ tự:', ['Lũy thừa → Nhân, chia → Cộng, trừ', 'Cộng, trừ → Nhân, chia → Lũy thừa', 'Nhân, chia → Cộng, trừ → Lũy thừa', 'Từ phải sang trái'], 'A', '', 'Chọn <b>A</b>.'),
+          mcq('q2', 'NB', 'Với biểu thức có dấu ngoặc, thứ tự thực hiện đúng là:', ['$( ) \\to [ ] \\to \\{ \\}$', '$\\{ \\} \\to [ ] \\to ( )$', '$[ ] \\to ( ) \\to \\{ \\}$', 'Tùy ý'], 'A', 'Tròn trước, vuông giữa, nhọn sau.', 'Chọn <b>A</b>.'),
+          mcq('q3', 'NB', 'Kết quả của phép tính $10 + 2 \\cdot 5$ là:', ['$20$', '$60$', '$17$', '$25$'], 'A', 'Nhân trước, cộng sau: $10 + 10$.', 'Chọn <b>A</b>.'),
+          mcq('q4', 'NB', 'Kết quả của phép tính $20 - 8 : 4$ là:', ['$18$', '$3$', '$12$', '$16$'], 'A', 'Chia trước, trừ sau: $20 - 2$.', 'Chọn <b>A</b>.'),
+          mcq('q5', 'NB', 'Kết quả của phép tính $3 \\cdot 2^2$ là:', ['$12$', '$36$', '$18$', '$8$'], 'A', 'Lũy thừa trước: $3 \\cdot 4 = 12$.', 'Chọn <b>A</b>.'),
+          mcq('q6', 'NB', 'Kết quả của phép tính $(10 + 2) \\cdot 5$ là:', ['$60$', '$20$', '$52$', '$25$'], 'A', 'Tính trong ngoặc trước: $12 \\cdot 5$.', 'Chọn <b>A</b>.'),
+          mcq('q7', 'TH', 'Kết quả của phép tính $18 : 3 \\cdot 2$ là:', ['$12$', '$3$', '$9$', '$6$'], 'A', 'Từ trái sang phải: $6 \\cdot 2 = 12$.', 'Chọn <b>A</b>.'),
+          mcq('q8', 'TH', 'Kết quả của phép tính $24 - 10 + 6$ là:', ['$20$', '$8$', '$30$', '$18$'], 'A', 'Từ trái sang phải: $14 + 6 = 20$.', 'Chọn <b>A</b>.'),
+          mcq('q9', 'TH', 'Giá trị của biểu thức $2^3 + 3 \\cdot 4$ là:', ['$20$', '$44$', '$18$', '$24$'], 'A', '$8 + 12 = 20$.', 'Chọn <b>A</b>.'),
+          mcq('q10', 'TH', 'Giá trị của biểu thức $50 : [2 \\cdot (3 + 2)]$ là:', ['$5$', '$10$', '$25$', '$2$'], 'A', '$50 : [2 \\cdot 5] = 50 : 10 = 5$.', 'Chọn <b>A</b>.'),
+          sh('q11', 'NB', 'Tính $6 + 4 \\cdot 3$.', 18, 'Nhập số', 'Nhân trước: $6 + 12$.', '$18$.'),
+          sh('q12', 'NB', 'Tính $30 - 12 : 3$.', 26, 'Nhập số', 'Chia trước: $30 - 4$.', '$26$.'),
+          sh('q13', 'TH', 'Tính $2 \\cdot 5^2 - 10$.', 40, 'Nhập số', '$2 \\cdot 25 - 10$.', '$40$.'),
+          sh('q14', 'TH', 'Tính $100 - (20 + 30)$.', 50, 'Nhập số', '$100 - 50$.', '$50$.'),
+          sh('q15', 'TH', 'Tính $12 : 4 \\cdot 3$.', 9, 'Nhập số', 'Từ trái sang phải: $3 \\cdot 3$.', '$9$.'),
+          sh('q16', 'VD', 'Tính $40 : \\{2 \\cdot [10 - (3 + 2)]\\}$.', 4, 'Nhập số', '$40 : \\{2 \\cdot 5\\} = 40 : 10$.', '$4$.'),
+          tf('q17', 'NB', 'Xét tính đúng/sai về thứ tự thực hiện phép tính:', [
+            ['$2 + 3 \\cdot 4 = 14$.', true, 'Đúng.'],
+            ['$2 + 3 \\cdot 4 = 20$.', false, 'Sai! Phải nhân trước cộng sau.'],
+            ['$(2 + 3) \\cdot 4 = 20$.', true, 'Đúng.'],
+            ['$2 \\cdot 3^2 = 18$.', true, 'Đúng ($2\\cdot 9 = 18$).']
+          ], 'Ôn chắc 3 quy tắc vàng.'),
+          tf('q18', 'TH', 'Xét các phép tính từ trái sang phải:', [
+            ['$10 - 3 + 2 = 9$.', true, 'Đúng.'],
+            ['$10 - 3 + 2 = 5$.', false, 'Sai! Phải tính $7 + 2 = 9$.'],
+            ['$16 : 4 \\cdot 2 = 8$.', true, 'Đúng.'],
+            ['$16 : 4 \\cdot 2 = 2$.', false, 'Sai! Phải tính $4 \\cdot 2 = 8$.']
+          ], 'Khi cùng mức ưu tiên, tính từ trái sang phải.'),
+          mt('q19', 'NB', 'Nối đúng thứ tự ưu tiên:', [
+            ['Ưu tiên số 1 (không ngoặc)', 'Lũy thừa'],
+            ['Ưu tiên số 2 (không ngoặc)', 'Nhân và chia'],
+            ['Ưu tiên số 3 (không ngoặc)', 'Cộng và trừ'],
+            ['Ngoặc tính trước nhất', 'Ngoặc tròn ( )']
+          ], 'Tổng kết quy tắc Bài 7.'),
+          mt('q20', 'TH', 'Nối đúng biểu thức với giá trị:', [
+            ['$4 + 2 \\cdot 3$', '10'],
+            ['$(4 + 2) \\cdot 3$', '18'],
+            ['$2^3 - 3$', '5'],
+            ['$15 : 3 \\cdot 2$', '10']
+          ], 'Hoàn tất trọn bộ Chương I Toán 6!')
         ]
       },
       {
@@ -267,22 +1022,22 @@
         desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
         theory: [],
         questions: [
-          mcq('q1', 'NB', 'Tích $2^4 \\cdot 2^3$ viết dưới dạng lũy thừa là:', ['$2^7$', '$2^{12}$', '$4^7$', '$2^1$'], 'A', '', '$2^{4+3} = 2^7$.', 'b01'),
-          sh('q2', 'NB', 'Tính giá trị của $5^2 + 3^2$.', 34, 'Nhập số', '', '$25 + 9 = 34$.', 'b01'),
-          sh('q3', 'TH', 'Tính nhanh $125 \\cdot 13 \\cdot 8$.', 13000, 'Nhập số', '', '$1000 \\cdot 13 = 13000$.', 'b01'),
-          sh('q4', 'TH', 'Tìm $x \\in \\mathbb{N}$ biết $2x - 4 = 10$.', 7, 'Nhập số', '', '$2x = 14 \\Rightarrow x = 7$.', 'b01'),
+          mcq('q1', 'NB', 'Tích $2^4 \\cdot 2^3$ viết dưới dạng lũy thừa là:', ['$2^7$', '$2^{12}$', '$4^7$', '$2^1$'], 'A', '', '$2^{4+3} = 2^7$.', 'b06'),
+          sh('q2', 'NB', 'Tính giá trị của $5^2 + 3^2$.', 34, 'Nhập số', '', '$25 + 9 = 34$.', 'b06'),
+          sh('q3', 'TH', 'Tính nhanh $125 \\cdot 13 \\cdot 8$.', 13000, 'Nhập số', '', '$1000 \\cdot 13 = 13000$.', 'b05'),
+          sh('q4', 'TH', 'Tìm $x \\in \\mathbb{N}$ biết $2x - 4 = 10$.', 7, 'Nhập số', '', '$2x = 14 \\Rightarrow x = 7$.', 'b07'),
           tf('q5', 'NB', 'Xét tính đúng/sai:', [
             ['$0 \\in \\mathbb{N}$.', true, 'Đúng.'],
             ['$4^0 = 1$.', true, 'Đúng.'],
             ['$3^2 = 6$.', false, 'Sai! $3^2 = 9$.'],
             ['$10^3 = 1000$.', true, 'Đúng.']
-          ], '', 'b01')
+          ], '', 'b06')
         ]
       },
 
       /* ==================== CHƯƠNG II ==================== */
       {
-        id: 'b02', ch: 'c2', kind: 'lesson', num: 'CĐ2',
+        id: 'cd02', ch: 'c2', kind: 'lesson', num: 'CĐ2',
         title: 'Tính chia hết, Số nguyên tố, ƯCLN & BCNN',
         desc: 'Dấu hiệu chia hết cho 2, 3, 5, 9; ước và bội; số nguyên tố, hợp số; ƯCLN & BCNN (20 câu).',
         theory: [
@@ -337,22 +1092,22 @@
         desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
         theory: [],
         questions: [
-          mcq('q1', 'NB', 'Số nào chia hết cho $3$?', ['$123$', '$124$', '$125$', '$122$'], 'A', '', '$1+2+3=6 \\vdots 3$.', 'b02'),
-          sh('q2', 'NB', 'Tìm $\\text{ƯCLN}(8, 12)$.', 4, 'Nhập số', '', '$4$.', 'b02'),
-          sh('q3', 'TH', 'Tìm $\\text{BCNN}(6, 8)$.', 24, 'Nhập số', '', '$24$.', 'b02'),
-          mcq('q4', 'NB', 'Số nào sau đây là số nguyên tố?', ['$13$', '$15$', '$21$', '$9$'], 'A', '', 'Chọn <b>A</b>.', 'b02'),
+          mcq('q1', 'NB', 'Số nào chia hết cho $3$?', ['$123$', '$124$', '$125$', '$122$'], 'A', '', '$1+2+3=6 \\vdots 3$.', 'cd02'),
+          sh('q2', 'NB', 'Tìm $\\text{ƯCLN}(8, 12)$.', 4, 'Nhập số', '', '$4$.', 'cd02'),
+          sh('q3', 'TH', 'Tìm $\\text{BCNN}(6, 8)$.', 24, 'Nhập số', '', '$24$.', 'cd02'),
+          mcq('q4', 'NB', 'Số nào sau đây là số nguyên tố?', ['$13$', '$15$', '$21$', '$9$'], 'A', '', 'Chọn <b>A</b>.', 'cd02'),
           tf('q5', 'NB', 'Xét tính đúng/sai:', [
             ['$1$ là hợp số.', false, 'Sai! $1$ không là hợp số, không là số nguyên tố.'],
             ['$2$ là số nguyên tố chẵn duy nhất.', true, 'Đúng.'],
             ['$\\text{ƯCLN}(5, 9) = 1$.', true, 'Đúng.'],
             ['$20$ chia hết cho $5$.', true, 'Đúng.']
-          ], '', 'b02')
+          ], '', 'cd02')
         ]
       },
 
       /* ==================== CHƯƠNG III ==================== */
       {
-        id: 'b03', ch: 'c3', kind: 'lesson', num: 'CĐ3',
+        id: 'cd03', ch: 'c3', kind: 'lesson', num: 'CĐ3',
         title: 'Số nguyên & Bốn phép tính cộng, trừ, nhân, chia',
         desc: 'Tập hợp ℤ, số đối, so sánh số nguyên và quy tắc dấu khi tính toán (20 câu).',
         theory: [
@@ -407,26 +1162,27 @@
         desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
         theory: [],
         questions: [
-          sh('q1', 'NB', 'Tính $(-12) + 5$.', -7, 'Nhập số', '', '$-7$.', 'b03'),
-          sh('q2', 'NB', 'Tính $(-6) \\cdot (-4)$.', 24, 'Nhập số', '', '$24$.', 'b03'),
-          sh('q3', 'TH', 'Tính $(-30) : 5$.', -6, 'Nhập số', '', '$-6$.', 'b03'),
-          sh('q4', 'TH', 'Tìm $x \\in \\mathbb{Z}$ biết $x - 4 = -9$.', -5, 'Nhập số', '', '$x = -9 + 4 = -5$.', 'b03'),
+          sh('q1', 'NB', 'Tính $(-12) + 5$.', -7, 'Nhập số', '', '$-7$.', 'cd03'),
+          sh('q2', 'NB', 'Tính $(-6) \\cdot (-4)$.', 24, 'Nhập số', '', '$24$.', 'cd03'),
+          sh('q3', 'TH', 'Tính $(-30) : 5$.', -6, 'Nhập số', '', '$-6$.', 'cd03'),
+          sh('q4', 'TH', 'Tìm $x \\in \\mathbb{Z}$ biết $x - 4 = -9$.', -5, 'Nhập số', '', '$x = -9 + 4 = -5$.', 'cd03'),
           tf('q5', 'NB', 'Xét tính đúng/sai:', [
             ['Số đối của $0$ là $0$.', true, 'Đúng.'],
             ['$-7 &lt; -2$.', true, 'Đúng.'],
             ['$(-2)^3 = 8$.', false, 'Sai! $(-2)^3 = -8$.'],
             ['$a - b = a + (-b)$.', true, 'Đúng.']
-          ], '', 'b03')
+          ], '', 'cd03')
         ]
       },
 
       /* ==================== CHƯƠNG IV ==================== */
       {
-        id: 'b04', ch: 'c4', kind: 'lesson', num: 'CĐ4',
+        id: 'cd04', ch: 'c4', kind: 'lesson', num: 'CĐ4',
         title: 'Một số hình phẳng trong thực tiễn',
         desc: 'Chu vi và diện tích hình vuông, chữ nhật, tam giác, bình hành, hình thoi, thang cân (20 câu).',
         theory: [
-          { t: 'Công thức Chu vi (P) & Diện tích (S)', b: '• <b>Hình vuông cạnh $a$:</b> $P = 4a$; &nbsp; $S = a^2$.<br/>• <b>Hình chữ nhật ($a, b$):</b> $P = 2(a + b)$; &nbsp; $S = a \\cdot b$.<br/>• <b>Hình bình hành (đáy $a$, cao $h$):</b> $S = a \\cdot h$.<br/>• <b>Hình thoi (2 đường chéo $m, n$):</b> $S = \\dfrac{1}{2} m \\cdot n$.<br/>• <b>Hình thang (2 đáy $a, b$, cao $h$):</b> $S = \\dfrac{(a + b) \\cdot h}{2}$.' + SVG_SHAPES_C4, tip: 'Luôn đổi về <b>cùng đơn vị đo</b> trước khi tính chu vi hoặc diện tích!' }
+          { t: 'Công thức Chu vi (P) & Diện tích (S)', b: '• <b>Hình vuông cạnh $a$:</b> $P = 4a$; &nbsp; $S = a^2$.<br/>• <b>Hình chữ nhật ($a, b$):</b> $P = 2(a + b)$; &nbsp; $S = a \\cdot b$.<br/>• <b>Hình bình hành (đáy $a$, cao $h$):</b> $S = a \\cdot h$.<br/>• <b>Hình thoi (2 đường chéo $m, n$):</b> $S = \\dfrac{1}{2} m \\cdot n$.<br/>• <b>Hình thang (2 đáy $a, b$, cao $h$):</b> $S = \\dfrac{(a + b) \\cdot h}{2}$.' + SVG_SHAPES_C4, tip: 'Luôn đổi về <b>cùng đơn vị đo</b> trước khi tính chu vi hoặc diện tích!' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Tính diện tích hình thoi có 2 đường chéo dài $6\\ \\text{cm}$ và $8\\ \\text{cm}$.<br/><i>Giải:</i> $S = \\dfrac{6 \\cdot 8}{2} = 24\\ (\\text{cm}^2)$.', tip: 'Nhớ chia $2$ khi tính diện tích hình thoi và hình thang!' }
         ],
         questions: [
           mcq('q1', 'NB', 'Chu vi hình vuông cạnh $a$ là:', ['$4a$', '$a^2$', '$2a$', '$a + 4$'], 'A', 'Tổng 4 cạnh bằng nhau.', 'Chọn <b>A</b>.'),
@@ -477,26 +1233,27 @@
         desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
         theory: [],
         questions: [
-          sh('q1', 'NB', 'Chu vi hình chữ nhật dài $10\\ \\text{cm}$, rộng $6\\ \\text{cm}$ là (cm):', 32, 'Nhập số', '', '$2(10+6)=32$.', 'b04'),
-          sh('q2', 'NB', 'Diện tích hình vuông cạnh $8\\ \\text{cm}$ là ($\\text{cm}^2$):', 64, 'Nhập số', '', '$8\\cdot 8 = 64$.', 'b04'),
-          sh('q3', 'TH', 'Diện tích hình thoi 2 đường chéo $10\\ \\text{cm}$ và $4\\ \\text{cm}$ là ($\\text{cm}^2$):', 20, 'Nhập số', '', '$\\dfrac{40}{2} = 20$.', 'b04'),
-          sh('q4', 'TH', 'Diện tích hình bình hành đáy $12\\ \\text{cm}$, cao $5\\ \\text{cm}$ là ($\\text{cm}^2$):', 60, 'Nhập số', '', '$12\\cdot 5 = 60$.', 'b04'),
+          sh('q1', 'NB', 'Chu vi hình chữ nhật dài $10\\ \\text{cm}$, rộng $6\\ \\text{cm}$ là (cm):', 32, 'Nhập số', '', '$2(10+6)=32$.', 'cd04'),
+          sh('q2', 'NB', 'Diện tích hình vuông cạnh $8\\ \\text{cm}$ là ($\\text{cm}^2$):', 64, 'Nhập số', '', '$8\\cdot 8 = 64$.', 'cd04'),
+          sh('q3', 'TH', 'Diện tích hình thoi 2 đường chéo $10\\ \\text{cm}$ và $4\\ \\text{cm}$ là ($\\text{cm}^2$):', 20, 'Nhập số', '', '$\\dfrac{40}{2} = 20$.', 'cd04'),
+          sh('q4', 'TH', 'Diện tích hình bình hành đáy $12\\ \\text{cm}$, cao $5\\ \\text{cm}$ là ($\\text{cm}^2$):', 60, 'Nhập số', '', '$12\\cdot 5 = 60$.', 'cd04'),
           tf('q5', 'NB', 'Xét tính đúng/sai:', [
             ['Tam giác đều có 3 góc bằng $60^\\circ$.', true, 'Đúng.'],
             ['Lục giác đều có 6 cạnh bằng nhau.', true, 'Đúng.'],
             ['Hình thoi có hai đường chéo vuông góc.', true, 'Đúng.'],
             ['Diện tích hình thang là $(a + b) \\cdot h$.', false, 'Sai! Thiếu chia $2$.']
-          ], '', 'b04')
+          ], '', 'cd04')
         ]
       },
 
       /* ==================== CHƯƠNG V ==================== */
       {
-        id: 'b05', ch: 'c5', kind: 'lesson', num: 'CĐ5',
+        id: 'cd05', ch: 'c5', kind: 'lesson', num: 'CĐ5',
         title: 'Tính đối xứng của hình phẳng trong tự nhiên',
         desc: 'Hình có trục đối xứng, hình có tâm đối xứng và đếm số trục đối xứng (20 câu).',
         theory: [
-          { t: 'Trục đối xứng & Tâm đối xứng', b: '• <b>Trục đối xứng:</b> gấp đôi hình theo đường thẳng đó thì 2 nửa <b>chồng khít lên nhau</b>.<br/>• <b>Tâm đối xứng:</b> quay hình nửa vòng ($180^\\circ$) quanh điểm đó thì hình <b>chồng khít lên chính nó</b>.' + SVG_SYM_C5, tip: 'Hình <b>bình hành</b> chỉ có <b>tâm đối xứng</b> (không có trục đối xứng); hình <b>thang cân</b> chỉ có <b>trục đối xứng</b> (không có tâm đối xứng).' }
+          { t: 'Trục đối xứng & Tâm đối xứng', b: '• <b>Trục đối xứng:</b> gấp đôi hình theo đường thẳng đó thì 2 nửa <b>chồng khít lên nhau</b>.<br/>• <b>Tâm đối xứng:</b> quay hình nửa vòng ($180^\\circ$) quanh điểm đó thì hình <b>chồng khít lên chính nó</b>.' + SVG_SYM_C5, tip: 'Hình <b>bình hành</b> chỉ có <b>tâm đối xứng</b> (không có trục đối xứng); hình <b>thang cân</b> chỉ có <b>trục đối xứng</b> (không có tâm đối xứng).' },
+          { t: 'Ví dụ mẫu có lời giải', b: '<b>Ví dụ:</b> Hình vuông và hình chữ nhật có bao nhiêu trục đối xứng?<br/><i>Giải:</i> Hình vuông có <b>4</b> trục đối xứng; hình chữ nhật (không phải hình vuông) có <b>2</b> trục đối xứng.', tip: 'Hình tròn có vô số trục đối xứng và 1 tâm đối xứng!' }
         ],
         questions: [
           mcq('q1', 'NB', 'Hình chữ nhật (không phải hình vuông) có bao nhiêu trục đối xứng?', ['$2$', '$4$', '$1$', '$0$'], 'A', 'Hai đường thẳng nối trung điểm cặp cạnh đối.', 'Chọn <b>A</b>.'),
@@ -547,16 +1304,16 @@
         desc: '5 câu • Thang 10 (bước 0,25) • Khóa gợi ý • Tự nộp khi hết giờ.',
         theory: [],
         questions: [
-          sh('q1', 'NB', 'Hình vuông có bao nhiêu trục đối xứng?', 4, 'Nhập số', '', '$4$.', 'b05'),
-          sh('q2', 'NB', 'Hình thang cân có bao nhiêu trục đối xứng?', 1, 'Nhập số', '', '$1$.', 'b05'),
-          mcq('q3', 'NB', 'Hình nào sau đây có <b>cả</b> trục đối xứng và tâm đối xứng?', ['Hình thoi', 'Hình bình hành', 'Hình thang cân', 'Tam giác đều'], 'A', '', 'Chọn <b>A</b>.', 'b05'),
-          mcq('q4', 'NB', 'Chữ cái nào dưới đây có tâm đối xứng?', ['Chữ Z', 'Chữ A', 'Chữ M', 'Chữ U'], 'A', '', 'Quay $180^\\circ$ giữ nguyên chữ Z.', 'b05'),
+          sh('q1', 'NB', 'Hình vuông có bao nhiêu trục đối xứng?', 4, 'Nhập số', '', '$4$.', 'cd05'),
+          sh('q2', 'NB', 'Hình thang cân có bao nhiêu trục đối xứng?', 1, 'Nhập số', '', '$1$.', 'cd05'),
+          mcq('q3', 'NB', 'Hình nào sau đây có <b>cả</b> trục đối xứng và tâm đối xứng?', ['Hình thoi', 'Hình bình hành', 'Hình thang cân', 'Tam giác đều'], 'A', '', 'Chọn <b>A</b>.', 'cd05'),
+          mcq('q4', 'NB', 'Chữ cái nào dưới đây có tâm đối xứng?', ['Chữ Z', 'Chữ A', 'Chữ M', 'Chữ U'], 'A', '', 'Quay $180^\\circ$ giữ nguyên chữ Z.', 'cd05'),
           tf('q5', 'NB', 'Xét tính đúng/sai:', [
             ['Hình tròn có vô số trục đối xứng.', true, 'Đúng.'],
             ['Lục giác đều có 6 trục đối xứng.', true, 'Đúng.'],
             ['Hình bình hành có trục đối xứng.', false, 'Sai! Không có.'],
             ['Tâm đối xứng của hình chữ nhật là giao 2 đường chéo.', true, 'Đúng.']
-          ], '', 'b05')
+          ], '', 'cd05')
         ]
       }
     ];
